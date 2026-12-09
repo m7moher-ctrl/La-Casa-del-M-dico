@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل | إدفينا - البحيرة</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <title>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل | إدفيينا - البحيرة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --primary: #0f766e;
@@ -20,67 +20,532 @@
       --muted: #64748b;
       --border: #e2e8f0;
       --accent-soft: #f0fdfa;
-      --rose-soft: #fdf2f8;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       font-family: 'Cairo', sans-serif;
-      background-color: var(--bg);
+    }
+
+    body {
+      background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      padding-bottom: 90px;
     }
 
-    /* Top Bar */
-    .topbar {
-      background: linear-gradient(90deg, var(--primary-dark), var(--primary), var(--secondary));
-      color: #fff;
-      text-align: center;
-      padding: 8px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    /* Header */
     header {
-      background: #fff;
-      border-bottom: 1px solid var(--border);
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 20px 16px;
       position: sticky;
       top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+      z-index: 30;
+      box-shadow: 0 4px 16px rgba(15, 118, 110, 0.18);
     }
 
-    .nav-container {
-      max-width: 1200px;
-      margin: auto;
-      padding: 14px 20px;
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .logo-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--primary), var(--secondary));
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.4rem;
+      gap: 14px;
     }
 
     .brand h1 {
-      font-size:
+      font-size: 1.35rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: 0.2s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-cart {
+      background: #ffffff;
+      color: var(--primary-dark);
+    }
+
+    .btn-cart:hover {
+      background: var(--accent-soft);
+    }
+
+    .btn-red {
+      background: var(--red-cta);
+      color: #fff;
+    }
+
+    .btn-red:hover {
+      background: var(--red-cta-dark);
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .categories {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cat-btn.active,
+    .cat-btn:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .search-box input {
+      width: 260px;
+      max-width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      background: var(--accent-soft);
+      color: var(--primary-dark);
+      width: fit-content;
+    }
+
+    .badge.beauty {
+      background: #fdf2f8;
+      color: var(--secondary);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 6px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 14px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .cart-panel {
+      margin-top: 32px;
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+    }
+
+    .cart-panel h2 {
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+    }
+
+    .cart-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .customer-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .customer-fields input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .cart-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    footer {
+      margin-top: 36px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    footer a {
+      color: #5eead4;
+      text-decoration: none;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل</h1>
+        <p>إدفيينا - البحيرة | توريد طبي وعناية وتجميل</p>
+      </div>
+      <div class="header-actions">
+        <a href="#cart-section" class="btn btn-cart">
+          سلة الطلبات (<span id="cart-count">0</span>)
+        </a>
+        <a href="https://wa.me/201555700711" target="_blank" rel="noopener" class="btn btn-red">
+          تواصل واتساب مباشر
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="categories" id="category-buttons">
+        <button class="cat-btn active" data-cat="الكل">الكل</button>
+        <button class="cat-btn" data-cat="مستلزمات طبية">مستلزمات طبية</button>
+        <button class="cat-btn" data-cat="منتجات تجميل">منتجات تجميل</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="ابحث عن منتج..." />
+      </div>
+    </div>
+
+    <div class="grid" id="products-grid"></div>
+
+    <section class="cart-panel" id="cart-section">
+      <h2>سلة الطلبات وإرسال الطلب عبر واتساب</h2>
+      <div id="cart-items">
+        <p style="color: var(--muted);">السلة فارغة حالياً. أضف منتجات لبدء الطلب.</p>
+      </div>
+
+      <div class="customer-fields">
+        <input type="text" id="customer-name" placeholder="الاسم الكامل أو اسم العيادة / الصيدلية" />
+        <input type="tel" id="customer-phone" placeholder="رقم هاتف للتواصل" />
+        <input type="text" id="customer-address" placeholder="العنوان (إدفيينا / البحيرة)" />
+      </div>
+
+      <div class="cart-footer">
+        <div>الإجمالي: <strong id="cart-total">0</strong> ج.م</div>
+        <button class="btn btn-red" id="send-whatsapp-btn" type="button">
+          إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل — إدفيينا، محافظة البحيرة</div>
+    <div class="contacts">
+      <span>هاتف: <a href="tel:+201020023242">+20 102 0023242</a></span>
+      <span>أرضي: <a href="tel:0452964514">045 296 4514</a></span>
+      <span>واتساب: <a href="https://wa.me/201555700711" target="_blank" rel="noopener">+20 155 5700711</a></span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "201555700711";
+
+    const products = [
+      {
+        id: 1,
+        name: "جهاز قياس ضغط الدم الرقمي للذراع",
+        category: "مستلزمات طبية",
+        price: 950,
+        desc: "شاشة واضحة ودقة قياس للعيادات والاستخدام المنزلي."
+      },
+      {
+        id: 2,
+        name: "جهاز قياس سكر الدم مع شرائط",
+        category: "مستلزمات طبية",
+        price: 520,
+        desc: "نتائج سريعة وسهولة استخدام يومية للمتابعة."
+      },
+      {
+        id: 3,
+        name: "مقياس حرارة طبي رقمي سريع",
+        category: "مستلزمات طبية",
+        price: 140,
+        desc: "قياس دقيق وسريع مع تنبيه صوتي واضح."
+      },
+      {
+        id: 4,
+        name: "سيروم ترطيب ونضارة للبشرة",
+        category: "منتجات تجميل",
+        price: 310,
+        desc: "تركيبة خفيفة لترطيب البشرة ومنحها إشراقة يومية."
+      },
+      {
+        id: 5,
+        name: "واقي شمس SPF 50 مناسب لجميع أنواع البشرة",
+        category: "منتجات تجميل",
+        price: 360,
+        desc: "حماية فعالة بملمس غير دهني مناسب للنهار."
+      },
+      {
+        id: 6,
+        name: "غسول لطيف منظف للوجه",
+        category: "منتجات تجميل",
+        price: 220,
+        desc: "ينظف بعمق دون التسبب بجفاف أو تحسس البشرة."
+      }
+    ];
+
+    let selectedCategory = "الكل";
+    let searchQuery = "";
+    let cart = [];
+
+    const gridEl = document.getElementById("products-grid");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartTotalEl = document.getElementById("cart-total");
+
+    function renderProducts() {
+      const filtered = products.filter((p) => {
+        const matchCat = selectedCategory === "الكل" || p.category === selectedCategory;
+        const matchSearch =
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      gridEl.innerHTML = filtered
+        .map(
+          (p) => `
+          <div class="card">
+            <span class="badge ${p.category === "منتجات تجميل" ? "beauty" : ""}">${p.category}</span>
+            <h3>${p.name}</h3>
+            <p>${p.desc}</p>
+            <div class="price-row">
+              <span class="price">${p.price} ج.م</span>
+              <button class="btn btn-red" onclick="addToCart(${p.id})">أضف للسلة</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCountEl.textContent = totalCount;
+      cartTotalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--muted);">السلة فارغة حالياً. أضف منتجات لبدء الطلب.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color: var(--muted); font-size: 0.88rem;">${item.price} ج.م للقطعة</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" onclick="updateQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" onclick="updateQty(${item.id}, 1)">+</button>
+              <strong style="min-width: 75px; text-align: left;">${item.price * item.qty} ج.م</strong>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderProducts();
+    });
+
+    document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim() || "غير محدد";
+      const phone = document.getElementById("customer-phone").value.trim() || "غير محدد";
+      const address = document.getElementById("customer-address").value.trim() || "إدفيينا - البحيرة";
+
+      const lines = cart.map(
+        (item, idx) => `${idx + 1}. ${item.name} × ${item.qty} = ${item.price * item.qty} ج.م`
+      );
+      const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      const message = [
+        "طلب جديد - مؤسسة لاكسا (إدفيينا - البحيرة)",
+        "--------------------------------",
+        ...lines,
+        "--------------------------------",
+        `الإجمالي: ${total} ج.م`,
+        `الاسم: ${name}`,
+        `الهاتف: ${phone}`,
+        `العنوان: ${address}`
+      ].join("\n");
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
