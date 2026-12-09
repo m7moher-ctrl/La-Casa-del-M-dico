@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:," />
   <title>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل | إدفيينا - البحيرة</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,7 +27,7 @@
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', sans-serif;
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
     }
 
     body {
@@ -262,4 +263,223 @@
       border-bottom: 1px solid var(--border);
     }
 
-    .qty
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .qty-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .customer-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .customer-fields input {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .cart-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    footer {
+      margin-top: 36px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 24px 16px;
+      text-align: center;
+      font-size: 0.92rem;
+    }
+
+    footer .contacts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 12px;
+    }
+
+    footer .contact-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    footer a {
+      color: #5eead4;
+      text-decoration: none;
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل</h1>
+        <p>إدفيينا - البحيرة | توريد طبي وعناية وتجميل</p>
+      </div>
+      <div class="header-actions">
+        <a href="#cart-section" class="btn btn-cart">
+          سلة الطلبات (<span id="cart-count">0</span>)
+        </a>
+        <a href="https://wa.me/201555700711" target="_blank" rel="noopener" class="btn btn-red">
+          تواصل واتساب مباشر
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <div class="categories" id="category-buttons">
+        <button class="cat-btn active" data-cat="الكل">الكل</button>
+        <button class="cat-btn" data-cat="أجهزة قياس طبية">أجهزة قياس طبية</button>
+        <button class="cat-btn" data-cat="رعاية تنفسية وحركة">رعاية تنفسية وحركة</button>
+        <button class="cat-btn" data-cat="مستلزمات عيادات وطوارئ">مستلزمات عيادات وطوارئ</button>
+        <button class="cat-btn" data-cat="منتجات تجميل">منتجات تجميل</button>
+      </div>
+      <div class="search-box">
+        <input type="text" id="search-input" placeholder="ابحث عن جهاز أو مستلزم طبي..." />
+      </div>
+    </div>
+
+    <div class="grid" id="products-grid"></div>
+
+    <section class="cart-panel" id="cart-section">
+      <h2>سلة الطلبات وإرسال الطلب عبر واتساب</h2>
+      <div id="cart-items">
+        <p style="color: var(--muted);">السلة فارغة حالياً. أضف منتجات لبدء الطلب.</p>
+      </div>
+
+      <div class="customer-fields">
+        <input type="text" id="customer-name" placeholder="الاسم الكامل أو اسم العيادة / الصيدلية" />
+        <input type="tel" id="customer-phone" placeholder="رقم هاتف للتواصل" />
+        <input type="text" id="customer-address" placeholder="العنوان (إدفيينا / البحيرة)" />
+      </div>
+
+      <div class="cart-footer">
+        <div>الإجمالي: <strong id="cart-total">0</strong> ج.م</div>
+        <button class="btn btn-red" id="send-whatsapp-btn" type="button">
+          إرسال الطلب عبر واتساب
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل — إدفيينا، محافظة البحيرة</div>
+    <div class="contacts">
+      <span class="contact-item">
+        <span>واتساب:</span>
+        <a href="https://wa.me/201555700711" target="_blank" rel="noopener" dir="ltr">+20 155 5700711</a>
+      </span>
+      <span class="contact-item">
+        <span>محمول:</span>
+        <a href="tel:+201020023242" dir="ltr">+20 102 0023242</a>
+      </span>
+      <span class="contact-item">
+        <span>رقم إضافي:</span>
+        <a href="tel:0452964514" dir="ltr">045 296 4514</a>
+      </span>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "201555700711";
+    const FALLBACK_SRC =
+      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220'%3E%3Crect width='400' height='220' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23475569' font-size='16' font-family='Arial'%3ELaxa Medical%3C/text%3E%3C/svg%3E";
+
+    const products = [
+      {
+        id: 1,
+        name: "جهاز قياس ضغط الدم الرقمي للذراع",
+        category: "أجهزة قياس طبية",
+        price: 950,
+        image: "images/bp-digital.jpg",
+        desc: "شاشة رقمية كبيرة وذاكرة قراءات للعيادات والاستخدام المنزلي."
+      },
+      {
+        id: 2,
+        name: "جهاز قياس ضغط زئبقي + سماعة طبية",
+        category: "أجهزة قياس طبية",
+        price: 1150,
+        image: "images/bp-mercury.jpg",
+        desc: "دقة عالية معتمدة للأطباء والتمريض والعيادات."
+      },
+      {
+        id: 3,
+        name: "جهاز قياس سكر الدم مع 50 شريط",
+        category: "أجهزة قياس طبية",
+        price: 540,
+        image: "images/glucometer.jpg",
+        desc: "قياس سريع مع قلم وخز وإبر معقمة لمتابعة السكر اليومية."
+      },
+      {
+        id: 4,
+        name: "جهاز قياس نسبة الأكسجين بالدم",
+        category: "أجهزة قياس طبية",
+        price: 290,
+        image: "images/oximeter.jpg",
+        desc: "قياس تشبع الأكسجين ونبض القلب بدقة وسهولة."
+      },
+      {
+        id: 5,
+        name: "ترمومتر طبي رقمي سريع",
+        category: "أجهزة قياس طبية",
+        price: 160,
+        image: "images/thermometer.jpg",
+        desc: "قراءة فورية لدرجة الحرارة للأطفال والكبار."
+      },
+      {
+        id: 6,
+        name: "جهاز استنشاق بخار (نيبولايزر)",
+        category: "رعاية تنفسية وحركة",
+        price: 890,
+        image: "images/nebulizer.jpg",
+        desc: "مزود بقناع للكبار وقناع للأطفال وفلتر هواء احتياطي."
+      },
+      {
+        id: 7,
+        name: "كرسي متحرك طبي قابل للطي",
+        category: "رعاية تنفسية وحركة",
+        price: 4200,
+        image: "images/wheelchair.jpg",
+        desc: "هيكل متين وخفيف الوزن مع مساند مريحة وفرامل أمان."
+      },
+      {
+        id: 8,
+        name: "مشاية طبية ألومنيوم وعكاز رباعي",
+        category: "رعاية تنفسية وحركة",
+        price: 680,
+        image: "images/walker.jpg",
+        desc: "قابلة لضبط الارتفاع والطي لدعم الحركة بأمان."
+      },
+      {
+        id: 9,
+        name: "مرتبة هوائية طبية لمنع قرح الفراش",
+        category: "رعاية تنفسية وحركة",
+        price: 1350,
+        image
