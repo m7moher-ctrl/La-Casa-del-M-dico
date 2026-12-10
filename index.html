@@ -931,12 +931,8 @@
     updateCounters();
     renderProducts();
     updateCartUI();
-  </script>
-</body>
-</html>
-// كود إضافة الأصناف المستخرجة من شيت الإكسيل إلى قائمة المنتجات الحالية دون حذف أي شيء
-const startNextId = products.length > 0 ? Math.max(...products.map((p) => Number(p.id) || 0)) + 1 : 1;
-const excelItemsToAdd = [
+    // كود إضافة الأصناف المستخرجة من شيت الإكسيل إلى قائمة المنتجات الحالية دون حذف أي شيء
+= [const excelItemsToAdd = [
   // --- المستلزمات الطبية (153 صنف) ---
   {"name": "جهاز قياس ضغط الدم الرقمي", "category": "medical", "categoryLabel": "المستلزمات الطبية", "subCategory": "أجهزة طبية وأجهزة منزلية", "icon": "🩺", "price": 0, "currency": "ج.م", "desc": "قسم: أجهزة طبية وأجهزة منزلية"},
   {"name": "جهاز قياس ضغط الدم الزئبقي", "category": "medical", "categoryLabel": "المستلزمات الطبية", "subCategory": "أجهزة طبية وأجهزة منزلية", "icon": "🩺", "price": 0, "currency": "ج.م", "desc": "قسم: أجهزة طبية وأجهزة منزلية"},
@@ -1252,3 +1248,7 @@ const excelItemsToAdd = [
 products.push(...excelItemsToAdd);
 updateCounters();
 renderProducts();
+
+  </script>
+</body>
+</html>
