@@ -1,1 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="logo.png" type="image/png" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="مؤسسة لاكسا" />
+  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="manifest" href="manifest.json" />
+  <title>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل | توريد مستشفيات وصيدليات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --med: #0f766e;
+      --med-dark: #115e59;
+      --med-soft: #f0fdfa;
+      --med-border: #99f6e4;
 
+      --beauty: #be185d;
+      --beauty-dark: #9d174d;
+      --beauty-soft: #fdf2f8;
+      --beauty-border: #fbcfe8;
+
+      --cta: #dc2626;
+      --cta-dark: #b91c1c;
+      --wa: #16a34a;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+    a { text-decoration: none; color: inherit; }
+    button, input { font-family: 'Cairo', sans-serif; }
+
+    .container { width: min(1220px, 92%); margin: 0 auto; }
+
+    /* Header */
+    .top-header {
+      background: linear-gradient(90deg, var(--med-dark), var(--med));
+      color: #fff;
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: #fff;
+      padding: 4px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .brand-name {
+      font-size: clamp(1.05rem, 2.2vw, 1.38rem);
+      font-weight: 900;
+      line-height: 1.25;
+    }
+    .brand-supply-line {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: #ccfbf1;
+      margin-top: 2px;
+    }
+    .header-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-wa-top {
+      background: var(--cta);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+    .btn-wa-top:hover { background: var(--cta-dark); }
+
+    .btn-cart-top {
+      background: #fff;
+      color: var(--text);
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+
+    /* Filter Bar */
+    .filters-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 16px;
+      margin: 20px 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    }
+    .type-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .type-tab {
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .type-tab[data-type="all"].active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+    .type-tab[data-type="medical"] {
+      background: var(--med-soft);
+      border-color: var(--med-border);
+      color: var(--med-dark);
+    }
+    .type-tab[data-type="medical"].active {
+      background: var(--med);
+      color: #fff;
+      border-color: var(--med);
+    }
+    .type-tab[data-type="beauty"] {
+      background: var(--beauty-soft);
+      border-color: var(--beauty-border);
+      color: var(--beauty-dark);
+    }
+    .type-tab[data-type="beauty"].active {
+      background: var(--beauty);
+      color: #fff;
+      border-color: var(--beauty);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      margin-bottom: 10px;
+    }
+
+    .sub-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .sub-pill {
+      padding: 5px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .sub-pill.active.med-active {
+      background: var(--med);
+      color: #fff;
+      border-color: var(--med);
+    }
+    .sub-pill.active.beauty-active {
+      background: var(--beauty);
+      color: #fff;
+      border-color: var(--beauty);
+    }
+    .sub-pill.active.all-active {
+      background: var(--text);
+      color: #fff;
+      border-color: var(--text);
+    }
+
+    /* Section Title */
+    .sec-title-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .sec-title-bar h2 {
+      font-size: 1.18rem;
+      font-weight: 900;
+    }
+    .sec-count {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .card.med-card {
+      border-top: 4px solid var(--med);
+      background: linear-gradient(180deg, var(--med-soft) 0%, #ffffff 34%);
+    }
+    .card.beauty-card {
+      border-top: 4px solid var(--beauty);
+      background: linear-gradient(180deg, var(--beauty-soft) 0%, #ffffff 34%);
+    }
+
+    .badge-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .med-card .cat-tag {
+      background: #ccfbf1;
+      color: var(--med-dark);
+    }
+    .beauty-card .cat-tag {
+      background: #fce7f3;
+      color: var(--beauty-dark);
+    }
+    .dept-mini {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+    }
+
+    .card h3 {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .card p {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .card-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+    .price-box {
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+    .med-card .price-box { color: var(--med-dark); }
+    .beauty-card .price-box { color: var(--beauty-dark); }
+
+    .btn-add {
+      background: var(--cta);
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .btn-add:hover { background: var(--cta-dark); }
+
+    /* Footer */
+    footer {
+      margin-top: 40px;
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 28px 0;
+      border-top: 4px solid var(--med);
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+    .footer-contacts {
+      display: grid;
+      gap: 8px;
+    }
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+    .footer-row a { font-weight: 800; color: #fff; direction: ltr; }
+
+    /* Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.5);
+      display: none;
+      z-index: 60;
+    }
+    .backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(390px, 92vw);
+      height: 100vh;
+      background: #fff;
+      z-index: 70;
+      transform: translateX(-105%);
+      transition: transform 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 900;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .cart-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .drawer-foot {
+      padding: 14px 16px;
+      border-top: 1px solid var(--border);
+      background: #f8fafc;
+    }
+    .btn-send-wa {
+      width: 100%;
+      background: var(--wa);
+      color: #fff;
+      border: none;
+      padding: 11px;
+      border-radius: 10px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 760px) {
+      .type-tabs { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr; }
+    }
+      /* Side menu + layout */
+    .layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; margin-top: 20px; }
+    .sidebar { position: sticky; top: 96px; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); max-height: calc(100vh - 116px); overflow-y: auto; }
+    .side-head { display: none; justify-content: space-between; align-items: center; font-weight: 900; padding: 4px 6px 10px; }
+    .nav-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; border: none; background: none; font-weight: 800; font-size: 0.93rem; cursor: pointer; text-align: right; color: var(--text); }
+    .nav-btn:hover { background: #f1f5f9; }
+    .nav-btn.active { background: var(--text); color: #fff; }
+    .nav-btn.med.active { background: var(--med); }
+    .nav-btn.beauty.active { background: var(--beauty); }
+    .nav-count { font-size: 0.75rem; opacity: 0.75; font-weight: 700; }
+    .nav-sub { display: none; padding: 4px 10px 8px 0; }
+    .nav-sub.open { display: block; }
+    .nav-sub button { display: flex; justify-content: space-between; width: 100%; text-align: right; padding: 7px 12px; border: none; background: none; border-radius: 8px; font-size: 0.84rem; font-weight: 700; color: var(--muted); cursor: pointer; }
+    .nav-sub button:hover { background: #f1f5f9; }
+    .nav-sub button.active { color: var(--text); background: #f1f5f9; font-weight: 900; }
+    .nav-sep { height: 1px; background: var(--border); margin: 8px 0; }
+    .menu-toggle { display: none; background: #fff; color: var(--text); border: none; padding: 9px 13px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 1rem; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-top: 26px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); scroll-margin-top: 100px; }
+    .panel h2 { font-size: 1.18rem; font-weight: 900; margin-bottom: 10px; }
+    .panel p { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
+    .phone-list { display: grid; gap: 8px; margin-top: 10px; }
+    .phone-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: #f8fafc; border: 1px solid var(--border); border-radius: 12px; padding: 10px 14px; font-weight: 800; }
+    .phone-num { direction: ltr; unicode-bidi: embed; }
+    .phone-row .acts { display: flex; gap: 8px; }
+    .phone-row .acts a { padding: 6px 12px; border-radius: 9px; font-size: 0.85rem; font-weight: 800; color: #fff; }
+    .a-call { background: var(--med); }
+    .a-wa { background: var(--wa); }
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      .menu-toggle { display: inline-block; }
+      .sidebar { position: fixed; top: 0; right: 0; height: 100vh; max-height: none; width: min(300px, 86vw); z-index: 70; border-radius: 0; transform: translateX(105%); transition: transform 0.25s; }
+      .sidebar.open { transform: translateX(0); }
+      .side-head { display: flex; }
+    }
+</style>
+</head>
+<body>
+
+  <header class="top-header">
+    <div class="container header-row">
+      <div class="brand-wrap">
+        <img src="logo.png" alt="مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل" class="brand-logo" />
+        <div>
+          <div class="brand-name">مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل</div>
+          <div class="brand-supply-line">توريد مستشفيات وصيدليات</div>
+        </div>
+      </div>
+      <div class="header-btns">
+        <button class="menu-toggle" id="openMenu" type="button">☰ القائمة</button>
+        <a id="waTop" class="btn-wa-top" href="#" target="_blank" rel="noopener">واتساب</a>
+        <button class="btn-cart-top" id="openCart" type="button">🛒 السلة (<span id="cartCount">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container layout">
+    <aside class="sidebar" id="sidebar" aria-label="القائمة الرئيسية">
+      <div class="side-head"><span>القائمة الرئيسية</span><button type="button" id="closeMenu" style="border:none;background:none;font-size:1.3rem;cursor:pointer">✕</button></div>
+      <nav id="nav"></nav>
+    </aside>
+
+    <main>
+      <section class="filters-box" style="margin-top:0">
+        <input class="search-input" id="search" type="search" placeholder="ابحث عن صنف..." style="margin-bottom:0" />
+      </section>
+
+      <div class="sec-title-bar">
+        <h2 id="secTitle">كل الأصناف</h2>
+        <span class="sec-count" id="secCount"></span>
+      </div>
+      <div class="grid" id="grid"></div>
+
+      <section class="panel" id="about">
+        <h2>نبذة عن المؤسسة</h2>
+        <p>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل متخصصة في توفير المستلزمات الطبية ومنتجات التجميل، وتوريدها للمستشفيات والصيدليات.</p>
+        <p id="aboutStats"></p>
+      </section>
+
+      <section class="panel" id="contact">
+        <h2>تواصل معنا</h2>
+        <p>للطلب أو الاستفسار عن الأسعار والتوافر، تواصل معنا على الأرقام التالية:</p>
+        <div class="phone-list" id="phoneList"></div>
+      </section>
+    </main>
+  </div>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <div style="font-weight:900;font-size:1.1rem;margin-bottom:6px">مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل</div>
+        <div style="font-size:0.9rem;color:#cbd5e1">توريد مستشفيات وصيدليات</div>
+      </div>
+      <div class="footer-contacts" id="footerContacts"></div>
+    </div>
+    <div class="container" style="margin-top:18px;padding-top:14px;border-top:1px solid rgba(255,255,255,0.12);text-align:center;font-size:0.85rem;color:#94a3b8">
+      © <span id="copyYear">2026</span> مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل. جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <div class="backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="سلة الطلب">
+    <div class="drawer-head">
+      <span>🛒 سلة الطلب</span>
+      <button type="button" id="closeCart" style="border:none;background:none;font-size:1.3rem;cursor:pointer">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot">
+      <div style="display:flex;justify-content:space-between;font-weight:900">
+        <span>الإجمالي التقريبي</span><span id="cartTotal">0 ج.م</span>
+      </div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:4px">الأسعار تقريبية وسيتم تأكيد السعر النهائي والتوافر عند التواصل.</div>
+      <button class="btn-send-wa" id="sendWa" type="button">إرسال الطلب عبر واتساب</button>
+    </div>
+  </aside>
+
+<script>
+// رقم واتساب بالصيغة الدولية بدون + أو أصفار (مثال مصر: 201012345678). لو تركته فاضي يفتح واتساب ويسمح باختيار جهة الاتصال.
+var WHATSAPP_NUMBER = '';
+// أرقام التليفون (ضيف كل رقم بالشكل ده، وافصل بينهم بفاصلة):
+var PHONES = [
+  // { label: 'خدمة العملاء', number: '01000000000' },
+];
+
+var products = [{"id":1,"name":"جهاز قياس ضغط الدم الرقمي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":1600},{"id":2,"name":"جهاز قياس ضغط الدم الزئبقي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":1200},{"id":3,"name":"جهاز قياس السكر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":900},{"id":4,"name":"جهاز قياس الأكسجين (Pulse Oximeter)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":800},{"id":5,"name":"جهاز قياس الحرارة الرقمي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":200},{"id":6,"name":"جهاز قياس الحرارة بالأشعة تحت الحمراء","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":1000},{"id":7,"name":"جهاز النيبولايزر (جلسات البخار)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":1600},{"id":8,"name":"جهاز شفط البلغم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":4600},{"id":9,"name":"جهاز الأكسجين المنزلي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":28500},{"id":10,"name":"جهاز قياس الوزن","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":800},{"id":11,"name":"سماعة طبيب","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":850},{"id":12,"name":"جهاز تخطيط القلب","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":32500},{"id":13,"name":"جهاز صدمات القلب AED","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":78000},{"id":14,"name":"جهاز قياس التنفس","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":2000},{"id":15,"name":"جهاز قياس الحرارة والرطوبة الطبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"أجهزة طبية وأجهزة منزلية","icon":"🩺","price":450},{"id":16,"name":"شرائط قياس السكر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات قياس السكر","icon":"🩸","price":1300},{"id":17,"name":"إبر وخز السكر (Lancets)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات قياس السكر","icon":"🩸","price":200},{"id":18,"name":"قلم وخز السكر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات قياس السكر","icon":"🩸","price":250},{"id":19,"name":"محلول ضبط ومعايرة السكر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات قياس السكر","icon":"🩸","price":450},{"id":20,"name":"مستلزمات أجهزة قياس السكر المستمرة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات قياس السكر","icon":"🩸","price":3200},{"id":21,"name":"علبة حفظ شرائط السكر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات قياس السكر","icon":"🩸","price":130},{"id":22,"name":"سرنجة 1 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":250},{"id":23,"name":"سرنجة 2 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":250},{"id":24,"name":"سرنجة 3 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":250},{"id":25,"name":"سرنجة 5 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":300},{"id":26,"name":"سرنجة 10 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":350},{"id":27,"name":"سرنجة 20 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":500},{"id":28,"name":"سرنجة 50 مل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":900},{"id":29,"name":"إبر طبية بمقاسات مختلفة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":200},{"id":30,"name":"إبر أنسولين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":650},{"id":31,"name":"إبر فراشة (Butterfly)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":800},{"id":32,"name":"كانيولا (IV Cannula)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":1200},{"id":33,"name":"وصلات المحاليل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":300},{"id":34,"name":"حامل محاليل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":1600},{"id":35,"name":"أنابيب نقل السوائل الطبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الحقن والسرنجات","icon":"💉","price":200},{"id":36,"name":"شاش طبي معقم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":100},{"id":37,"name":"شاش طبي غير معقم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":80},{"id":38,"name":"قطن طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":100},{"id":39,"name":"قطن رول","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":160},{"id":40,"name":"قطن كرات","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":90},{"id":41,"name":"ضمادات طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":130},{"id":42,"name":"لاصق طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":100},{"id":43,"name":"بلاستر طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":100},{"id":44,"name":"شريط ميكروبور","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":100},{"id":45,"name":"شريط زنك أوكسيد","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":130},{"id":46,"name":"ضمادات جروح مقاومة للماء","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":200},{"id":47,"name":"ضمادات حروق","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":250},{"id":48,"name":"ضمادات جروح كبيرة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":250},{"id":49,"name":"ضمادات هيدروكولويد","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":450},{"id":50,"name":"ضمادات فوم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":600},{"id":51,"name":"ضمادات ألجينات","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":650},{"id":52,"name":"شاش فازلين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":300},{"id":53,"name":"أربطة شاش","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":60},{"id":54,"name":"أربطة ضاغطة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":200},{"id":55,"name":"أكياس غيار الجروح","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات الجروح والغيار","icon":"🩹","price":250},{"id":56,"name":"كحول طبي 70%","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":130},{"id":57,"name":"مطهر جروح","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":58,"name":"بيتادين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":59,"name":"محلول ملحي Normal Saline","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":100},{"id":60,"name":"مطهر أسطح طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":250},{"id":61,"name":"قفازات طبية لاتكس","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":300},{"id":62,"name":"قفازات نيتريل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":400},{"id":63,"name":"قفازات فينيل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":300},{"id":64,"name":"كمامات طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":160},{"id":65,"name":"كمامات N95","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":450},{"id":66,"name":"أغطية رأس طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":67,"name":"أغطية أحذية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":68,"name":"مريلة طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":69,"name":"واقي وجه","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":130},{"id":70,"name":"نظارات حماية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":71,"name":"مناديل تعقيم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":72,"name":"أكياس نفايات طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":160},{"id":73,"name":"حاويات الأدوات الحادة (Sharps Container)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التعقيم والحماية","icon":"🧤","price":200},{"id":74,"name":"ماسك أكسجين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":160},{"id":75,"name":"قنية أنفية للأكسجين (Nasal Cannula)","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":100},{"id":76,"name":"أنابيب أكسجين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":130},{"id":77,"name":"منظم أسطوانة أكسجين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":2300},{"id":78,"name":"أسطوانة أكسجين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":6000},{"id":79,"name":"مرطب أكسجين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":300},{"id":80,"name":"فلتر جهاز النيبولايزر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":130},{"id":81,"name":"قناع جلسات البخار للكبار","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":130},{"id":82,"name":"قناع جلسات البخار للأطفال","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":130},{"id":83,"name":"كؤوس جهاز النيبولايزر","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":160},{"id":84,"name":"أنابيب شفط البلغم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":130},{"id":85,"name":"قساطر شفط","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات التنفس والأكسجين","icon":"🫁","price":450},{"id":86,"name":"جبيرة يد","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":600},{"id":87,"name":"جبيرة قدم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":1200},{"id":88,"name":"حزام ظهر طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":1200},{"id":89,"name":"حزام بطن","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":900},{"id":90,"name":"حزام فتق","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":900},{"id":91,"name":"دعامة ركبة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":900},{"id":92,"name":"دعامة كاحل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":600},{"id":93,"name":"دعامة رسغ","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":450},{"id":94,"name":"دعامة رقبة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":600},{"id":95,"name":"رباط ضاغط للركبة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":300},{"id":96,"name":"عكازات طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":1200},{"id":97,"name":"مشاية طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":2300},{"id":98,"name":"عصا مشي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":650},{"id":99,"name":"كرسي متحرك","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":6000},{"id":100,"name":"كرسي حمام","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":2000},{"id":101,"name":"مرتبة هوائية طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":2900},{"id":102,"name":"وسادة طبية لمنع قرح الفراش","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":1300},{"id":103,"name":"أحذية طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":1600},{"id":104,"name":"فرش طبي للقدم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"العظام والدعم الطبي","icon":"🦴","price":500},{"id":105,"name":"حفاضات كبار السن","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":500},{"id":106,"name":"حفاضات أطفال طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":450},{"id":107,"name":"مفارش سرير طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":300},{"id":108,"name":"مشمع طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":250},{"id":109,"name":"مفارش امتصاص السوائل","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":400},{"id":110,"name":"قسطرة بولية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":160},{"id":111,"name":"أكياس تجميع البول","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":100},{"id":112,"name":"أكياس تجميع البراز","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":500},{"id":113,"name":"أوعية جمع البول","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":130},{"id":114,"name":"مبولة رجالية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":200},{"id":115,"name":"قمع تبول نسائي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":200},{"id":116,"name":"حوض غسيل المرضى","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":300},{"id":117,"name":"أدوات العناية بمرضى الفراش","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":500},{"id":118,"name":"أنابيب تغذية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":160},{"id":119,"name":"أكياس تغذية معوية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"رعاية المرضى وكبار السن","icon":"🛏️","price":300},{"id":120,"name":"خافض لسان خشبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":130},{"id":121,"name":"أعواد فحص الحلق","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":200},{"id":122,"name":"منظار أذن","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":2000},{"id":123,"name":"منظار عين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":3200},{"id":124,"name":"أدوات فحص الأنف","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":500},{"id":125,"name":"مصباح فحص","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":1600},{"id":126,"name":"سرير كشف طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":11500},{"id":127,"name":"ستارة كشف","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":2000},{"id":128,"name":"صواني أدوات طبية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":500},{"id":129,"name":"حاويات عينات","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":300},{"id":130,"name":"أنابيب سحب الدم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":650},{"id":131,"name":"أربطة سحب الدم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":100},{"id":132,"name":"إبر سحب الدم","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":500},{"id":133,"name":"شرائح ميكروسكوب","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":200},{"id":134,"name":"أدوات فحص طبية أحادية الاستخدام","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"مستلزمات العيادات","icon":"🏥","price":250},{"id":135,"name":"شفاط حليب","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":2300},{"id":136,"name":"أكياس تخزين الحليب","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":300},{"id":137,"name":"واقي حلمة الثدي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":300},{"id":138,"name":"وسادة رضاعة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":1200},{"id":139,"name":"ميزان أطفال","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":1700},{"id":140,"name":"ترمومتر أطفال","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":300},{"id":141,"name":"شفاط أنف أطفال","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":300},{"id":142,"name":"سرنجات إعطاء الدواء","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":100},{"id":143,"name":"حفاضات أطفال","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":600},{"id":144,"name":"مناديل أطفال","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":130},{"id":145,"name":"كريم تسلخات","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":250},{"id":146,"name":"وسادات تغيير الحفاضات","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الأم والطفل","icon":"🍼","price":250},{"id":147,"name":"حقيبة إسعافات أولية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":800},{"id":148,"name":"مقص طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":160},{"id":149,"name":"ملقط طبي","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":130},{"id":150,"name":"كمادات باردة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":160},{"id":151,"name":"كمادات ساخنة","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":160},{"id":152,"name":"غسول عين","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":250},{"id":153,"name":"بطانية إنقاذ حرارية","category":"medical","categoryLabel":"المستلزمات الطبية","subCategory":"الإسعافات الأولية","icon":"⛑️","price":100},{"id":154,"name":"غسول الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":400},{"id":155,"name":"صابون الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":200},{"id":156,"name":"تونر البشرة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":600},{"id":157,"name":"كريم مرطب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":600},{"id":158,"name":"سيروم فيتامين C","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":900},{"id":159,"name":"سيروم الهيالورونيك","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":900},{"id":160,"name":"سيروم النياسيناميد","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":800},{"id":161,"name":"كريم تفتيح البشرة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":500},{"id":162,"name":"كريم إزالة التصبغات","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":650},{"id":163,"name":"كريم محيط العين","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":700},{"id":164,"name":"كريم ليلي","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":700},{"id":165,"name":"كريم نهاري","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":650},{"id":166,"name":"واقي شمس","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":700},{"id":167,"name":"مقشر الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":400},{"id":168,"name":"ماسكات الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":200},{"id":169,"name":"كريم علاج الحبوب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":450},{"id":170,"name":"ماء ميسيلار","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":400},{"id":171,"name":"مزيل مكياج","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":300},{"id":172,"name":"لاصقات حب الشباب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":250},{"id":173,"name":"كريم تقشير الجسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالبشرة","icon":"🧴","price":450},{"id":174,"name":"كريم أساس Foundation","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":900},{"id":175,"name":"كونسيلر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":500},{"id":176,"name":"بودرة وجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":600},{"id":177,"name":"بودرة مضغوطة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":500},{"id":178,"name":"بلاشر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":500},{"id":179,"name":"هايلايتر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":600},{"id":180,"name":"كونتور","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":600},{"id":181,"name":"برونزر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":600},{"id":182,"name":"برايمر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":700},{"id":183,"name":"مثبت مكياج","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":650},{"id":184,"name":"أحمر شفاه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":450},{"id":185,"name":"ملمع شفاه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":300},{"id":186,"name":"محدد شفاه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":200},{"id":187,"name":"ماسكارا","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":450},{"id":188,"name":"آيلاينر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":300},{"id":189,"name":"قلم كحل","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":200},{"id":190,"name":"ظلال عيون","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":700},{"id":191,"name":"قلم حواجب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":250},{"id":192,"name":"جل حواجب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":300},{"id":193,"name":"رموش صناعية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":200},{"id":194,"name":"غراء رموش","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":200},{"id":195,"name":"إسفنج مكياج","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":200},{"id":196,"name":"فرش مكياج","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"مستحضرات المكياج","icon":"💄","price":500},{"id":197,"name":"شامبو للشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":300},{"id":198,"name":"بلسم شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":300},{"id":199,"name":"حمام كريم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":450},{"id":200,"name":"ماسك شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":500},{"id":201,"name":"زيت شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":450},{"id":202,"name":"سيروم شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":500},{"id":203,"name":"كريم تصفيف","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":400},{"id":204,"name":"كريم فرد الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":650},{"id":205,"name":"كريم ترطيب الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":400},{"id":206,"name":"جل شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":250},{"id":207,"name":"واكس شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":300},{"id":208,"name":"سبراي تثبيت الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":300},{"id":209,"name":"سبراي حماية من الحرارة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":450},{"id":210,"name":"صبغات شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":300},{"id":211,"name":"أكسجين صبغة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":200},{"id":212,"name":"بودرة سحب اللون","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":400},{"id":213,"name":"حناء","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":200},{"id":214,"name":"أمبولات علاج الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":650},{"id":215,"name":"منتجات علاج القشرة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":450},{"id":216,"name":"منتجات تساقط الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":800},{"id":217,"name":"فرش شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":400},{"id":218,"name":"أمشاط","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":130},{"id":219,"name":"توك وربطات شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالشعر","icon":"💇","price":130},{"id":220,"name":"شاور جل","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":300},{"id":221,"name":"صابون سائل","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":200},{"id":222,"name":"صابون صلب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":100},{"id":223,"name":"لوشن جسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":400},{"id":224,"name":"كريم جسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":400},{"id":225,"name":"زبدة الجسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":500},{"id":226,"name":"زيت جسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":450},{"id":227,"name":"مقشر جسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":450},{"id":228,"name":"مزيل عرق","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":250},{"id":229,"name":"بودرة جسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":200},{"id":230,"name":"كريم تفتيح الجسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":500},{"id":231,"name":"كريم تشققات القدم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":300},{"id":232,"name":"كريم اليدين","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":250},{"id":233,"name":"كريم القدمين","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":300},{"id":234,"name":"كريم إزالة الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":300},{"id":235,"name":"شمع إزالة الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":400},{"id":236,"name":"شرائح شمع","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":300},{"id":237,"name":"أدوات إزالة الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":300},{"id":238,"name":"حجر خفاف","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":100},{"id":239,"name":"فرشاة تنظيف الجسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالجسم","icon":"🛁","price":250},{"id":240,"name":"عطور رجالية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":2000},{"id":241,"name":"عطور نسائية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":2200},{"id":242,"name":"عطور أطفال","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":800},{"id":243,"name":"بودي سبلاش","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":500},{"id":244,"name":"معطر جسم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":500},{"id":245,"name":"عطر شعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":650},{"id":246,"name":"مسك أبيض","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":300},{"id":247,"name":"مسك سائل","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":400},{"id":248,"name":"عطور زيتية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":800},{"id":249,"name":"مزيل عرق رول","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":200},{"id":250,"name":"مزيل عرق بخاخ","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":250},{"id":251,"name":"مزيل عرق كريم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":250},{"id":252,"name":"معطرات ملابس","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العطور ومزيلات الروائح","icon":"🌸","price":300},{"id":253,"name":"معجون أسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":160},{"id":254,"name":"فرشاة أسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":130},{"id":255,"name":"فرشاة أسنان كهربائية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":1600},{"id":256,"name":"غسول فم","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":250},{"id":257,"name":"خيط أسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":160},{"id":258,"name":"أعواد تنظيف الأسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":60},{"id":259,"name":"فرش تنظيف ما بين الأسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":200},{"id":260,"name":"منظف اللسان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":130},{"id":261,"name":"أطقم تبييض الأسنان المنزلية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":1200},{"id":262,"name":"منتجات العناية بتقويم الأسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":300},{"id":263,"name":"مثبتات أطقم الأسنان","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":400},{"id":264,"name":"أطقم تنظيف الأسنان الصناعية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالفم والأسنان","icon":"🪥","price":300},{"id":265,"name":"طلاء أظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":200},{"id":266,"name":"مزيل طلاء الأظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":160},{"id":267,"name":"مقوي أظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":250},{"id":268,"name":"زيت ترطيب الأظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":200},{"id":269,"name":"أظافر صناعية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":250},{"id":270,"name":"غراء أظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":100},{"id":271,"name":"أدوات قص الأظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":130},{"id":272,"name":"مبرد أظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":60},{"id":273,"name":"أدوات تنظيف الأظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":130},{"id":274,"name":"طقم مانيكير وباديكير","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":450},{"id":275,"name":"جل أظافر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":400},{"id":276,"name":"مستلزمات إزالة الجل","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية بالأظافر","icon":"💅","price":300},{"id":277,"name":"فوط صحية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية النسائية","icon":"🌷","price":200},{"id":278,"name":"فوط يومية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية النسائية","icon":"🌷","price":130},{"id":279,"name":"غسول نسائي","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية النسائية","icon":"🌷","price":300},{"id":280,"name":"مناديل نسائية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية النسائية","icon":"🌷","price":160},{"id":281,"name":"كريم ترطيب المناطق الحساسة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية النسائية","icon":"🌷","price":450},{"id":282,"name":"منتجات العناية بعد إزالة الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية النسائية","icon":"🌷","price":400},{"id":283,"name":"كريم حلاقة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":200},{"id":284,"name":"جل حلاقة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":250},{"id":285,"name":"شفرات حلاقة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":200},{"id":286,"name":"ماكينة حلاقة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":1200},{"id":287,"name":"بلسم بعد الحلاقة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":300},{"id":288,"name":"زيت لحية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":450},{"id":289,"name":"كريم لحية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":400},{"id":290,"name":"شامبو لحية","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":400},{"id":291,"name":"واكس شنب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":250},{"id":292,"name":"مزيل عرق رجالي","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":250},{"id":293,"name":"غسول وجه رجالي","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":300},{"id":294,"name":"مرطب وجه رجالي","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"العناية الرجالية","icon":"🧔","price":450},{"id":295,"name":"مرايا مكياج","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":500},{"id":296,"name":"حقائب مكياج","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":450},{"id":297,"name":"ملاقط حواجب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":130},{"id":298,"name":"مقص حواجب","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":130},{"id":299,"name":"أدوات تنظيف الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":250},{"id":300,"name":"أجهزة تنظيف البشرة","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":1600},{"id":301,"name":"أجهزة إزالة الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":3200},{"id":302,"name":"أدوات تدليك الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":500},{"id":303,"name":"رولر الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":400},{"id":304,"name":"فرش تنظيف الوجه","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":300},{"id":305,"name":"عصابات تثبيت الشعر","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":130},{"id":306,"name":"قبعات الاستحمام","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":100},{"id":307,"name":"علب حفظ مستحضرات التجميل","category":"beauty","categoryLabel":"مستحضرات التجميل","subCategory":"إكسسوارات وأدوات التجميل","icon":"🪞","price":400}];
+
+(function () {
+  var state = { type: 'all', sub: 'all', q: '' };
+  var cart = {};
+  try { cart = JSON.parse(localStorage.getItem('lacsa_cart') || '{}') || {}; } catch (e) { cart = {}; }
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+  function money(n) { return Number(n).toLocaleString('en-US') + ' ج.م'; }
+  function normWa(n) {
+    var d = String(n).replace(/\D/g, '');
+    if (d.indexOf('00') === 0) return d.slice(2);
+    if (d.charAt(0) === '0') return '20' + d.slice(1); // رقم محلي مصري
+    return d;
+  }
+  var waNumber = WHATSAPP_NUMBER || (PHONES[0] ? normWa(PHONES[0].number) : '');
+  function waUrl(text) {
+    return 'https://wa.me/' + waNumber + (text ? '?text=' + encodeURIComponent(text) : '');
+  }
+  function saveCart() { try { localStorage.setItem('lacsa_cart', JSON.stringify(cart)); } catch (e) {} }
+  function byId(id) { for (var i = 0; i < products.length; i++) if (products[i].id === id) return products[i]; return null; }
+
+  function renderNav() {
+    var types = [
+      { key: 'medical', label: '🩺 المستلزمات الطبية', cls: 'med' },
+      { key: 'beauty', label: '💄 مستحضرات التجميل', cls: 'beauty' }
+    ];
+    var html = '<button type="button" class="nav-btn ' + (state.type === 'all' ? 'active' : '') + '" data-type="all"><span>🏠 كل الأصناف</span><span class="nav-count">' + products.length + '</span></button>';
+    types.forEach(function (t) {
+      var subs = {}, order = [], total = 0;
+      products.forEach(function (p) {
+        if (p.category !== t.key) return;
+        total++; if (!subs[p.subCategory]) { subs[p.subCategory] = 0; order.push(p.subCategory); } subs[p.subCategory]++;
+      });
+      var isOpen = state.type === t.key;
+      html += '<button type="button" class="nav-btn ' + t.cls + ' ' + (isOpen && state.sub === 'all' ? 'active' : '') + '" data-type="' + t.key + '"><span>' + t.label + '</span><span class="nav-count">' + total + '</span></button>';
+      html += '<div class="nav-sub ' + (isOpen ? 'open' : '') + '">';
+      order.forEach(function (sname) {
+        html += '<button type="button" class="' + (isOpen && state.sub === sname ? 'active' : '') + '" data-type="' + t.key + '" data-sub="' + esc(sname) + '"><span>' + esc(sname) + '</span><span>' + subs[sname] + '</span></button>';
+      });
+      html += '</div>';
+    });
+    html += '<div class="nav-sep"></div>' +
+      '<button type="button" class="nav-btn" data-go="about"><span>ℹ️ نبذة عن المؤسسة</span></button>' +
+      '<button type="button" class="nav-btn" data-go="contact"><span>📞 تواصل معنا</span></button>';
+    $('nav').innerHTML = html;
+  }
+
+  function renderAbout() {
+    var m = 0, b = 0, subs = {};
+    products.forEach(function (p) { if (p.category === 'medical') m++; else b++; subs[p.subCategory] = 1; });
+    $('aboutStats').textContent = 'تضم قائمتنا ' + products.length + ' صنفاً في ' + Object.keys(subs).length + ' قسماً: ' + m + ' صنفاً من المستلزمات الطبية و' + b + ' صنفاً من مستحضرات التجميل.';
+  }
+
+  function renderContacts() {
+    if (!PHONES.length) {
+      $('phoneList').innerHTML = '<p style="margin:0">سيتم إضافة أرقام التواصل قريباً.</p>';
+      $('footerContacts').innerHTML = '';
+      return;
+    }
+    $('phoneList').innerHTML = PHONES.map(function (p) {
+      return '<div class="phone-row"><span>' + esc(p.label || 'هاتف') + ': <span class="phone-num">' + esc(p.number) + '</span></span>' +
+        '<span class="acts"><a class="a-call" href="tel:' + esc(String(p.number).replace(/[^\\d+]/g, '')) + '">اتصال</a>' +
+        '<a class="a-wa" target="_blank" rel="noopener" href="https://wa.me/' + normWa(p.number) + '">واتساب</a></span></div>';
+    }).join('');
+    $('footerContacts').innerHTML = PHONES.map(function (p) {
+      return '<div class="footer-row"><span>' + esc(p.label || 'هاتف') + '</span><a href="tel:' + esc(String(p.number).replace(/[^\\d+]/g, '')) + '">' + esc(p.number) + '</a></div>';
+    }).join('');
+  }
+
+  function openSide(open) {
+    $('sidebar').classList.toggle('open', open);
+    $('backdrop').classList.toggle('open', open);
+  }
+
+  function renderGrid() {
+    var q = state.q.trim().toLowerCase();
+    var list = products.filter(function (p) {
+      if (state.type !== 'all' && p.category !== state.type) return false;
+      if (state.sub !== 'all' && p.subCategory !== state.sub) return false;
+      if (q && (p.name + ' ' + p.subCategory).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    var titles = { all: 'كل الأصناف', medical: 'المستلزمات الطبية', beauty: 'مستحضرات التجميل' };
+    $('secTitle').textContent = state.sub !== 'all' ? state.sub : titles[state.type];
+    $('secCount').textContent = list.length + ' صنف';
+    if (!list.length) { $('grid').innerHTML = '<p style="grid-column:1/-1;text-align:center;color:var(--muted);padding:30px">لا توجد أصناف مطابقة للبحث.</p>'; return; }
+    $('grid').innerHTML = list.map(function (p) {
+      var cls = p.category === 'medical' ? 'med-card' : 'beauty-card';
+      return '<article class="card ' + cls + '"><div>' +
+        '<div class="badge-row"><span class="cat-tag">' + esc(p.categoryLabel) + '</span><span class="dept-mini">' + esc(p.subCategory) + '</span></div>' +
+        '<h3>' + esc(p.icon) + ' ' + esc(p.name) + '</h3>' +
+        '<p>اطلب الآن عبر واتساب وسنؤكد لك السعر والتوافر.</p></div>' +
+        '<div class="card-foot"><span class="price-box">' + money(p.price) + '</span>' +
+        '<button type="button" class="btn-add" data-add="' + p.id + '">أضف للسلة</button></div></article>';
+    }).join('');
+  }
+
+  function cartCount() { var c = 0; for (var k in cart) c += cart[k]; return c; }
+
+  function renderCart() {
+    var ids = Object.keys(cart), total = 0, html = '';
+    ids.forEach(function (k) {
+      var p = byId(Number(k)); if (!p) return;
+      total += p.price * cart[k];
+      html += '<div class="cart-item"><div style="flex:1"><div style="font-weight:800;font-size:0.9rem">' + esc(p.name) + '</div>' +
+        '<div style="font-size:0.8rem;color:var(--muted)">' + money(p.price) + '</div></div>' +
+        '<div style="display:flex;align-items:center;gap:6px">' +
+        '<button type="button" data-dec="' + k + '" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer">−</button>' +
+        '<b>' + cart[k] + '</b>' +
+        '<button type="button" data-inc="' + k + '" style="width:28px;height:28px;border-radius:8px;border:1px solid var(--border);background:#fff;cursor:pointer">+</button>' +
+        '<button type="button" data-del="' + k + '" style="border:none;background:none;cursor:pointer;font-size:1.05rem">🗑</button></div></div>';
+    });
+    $('cartBody').innerHTML = html || '<p style="text-align:center;color:var(--muted);padding:30px">السلة فارغة.</p>';
+    $('cartTotal').textContent = money(total);
+    $('cartCount').textContent = cartCount();
+    saveCart();
+  }
+
+  function openCart(open) {
+    $('drawer').classList.toggle('open', open);
+    $('backdrop').classList.toggle('open', open);
+  }
+
+  $('nav').addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b) return;
+    var go = b.getAttribute('data-go');
+    if (go) {
+      openSide(false);
+      var el = $(go); if (el) el.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+    state.type = b.getAttribute('data-type');
+    state.sub = b.getAttribute('data-sub') || 'all';
+    renderNav(); renderGrid();
+    if (b.hasAttribute('data-sub')) { openSide(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+  $('openMenu').addEventListener('click', function () { openSide(true); });
+  $('closeMenu').addEventListener('click', function () { openSide(false); });
+  $('search').addEventListener('input', function (e) { state.q = e.target.value; renderGrid(); });
+  $('grid').addEventListener('click', function (e) {
+    var b = e.target.closest('[data-add]'); if (!b) return;
+    var id = b.getAttribute('data-add'); cart[id] = (cart[id] || 0) + 1; renderCart();
+    b.textContent = 'تمت الإضافة ✓'; setTimeout(function () { b.textContent = 'أضف للسلة'; }, 900);
+  });
+  $('cartBody').addEventListener('click', function (e) {
+    var t = e.target;
+    var k = t.getAttribute('data-inc') || t.getAttribute('data-dec') || t.getAttribute('data-del');
+    if (!k) return;
+    if (t.hasAttribute('data-inc')) cart[k]++;
+    else if (t.hasAttribute('data-dec')) { cart[k]--; if (cart[k] <= 0) delete cart[k]; }
+    else delete cart[k];
+    renderCart();
+  });
+  $('openCart').addEventListener('click', function () { openCart(true); });
+  $('closeCart').addEventListener('click', function () { openCart(false); });
+  $('backdrop').addEventListener('click', function () { openCart(false); openSide(false); });
+  $('sendWa').addEventListener('click', function () {
+    var ids = Object.keys(cart); if (!ids.length) { alert('السلة فارغة'); return; }
+    var total = 0, lines = ['مرحباً، أرغب في طلب الأصناف التالية من مؤسسة لاكسا:', ''];
+    ids.forEach(function (k, i) {
+      var p = byId(Number(k)); if (!p) return;
+      total += p.price * cart[k];
+      lines.push((i + 1) + '. ' + p.name + ' × ' + cart[k] + ' (' + money(p.price) + ')');
+    });
+    lines.push('', 'الإجمالي التقريبي: ' + money(total));
+    window.open(waUrl(lines.join('\n')), '_blank');
+  });
+
+  $('waTop').href = waUrl('مرحباً، أريد الاستفسار عن منتجاتكم.');
+    renderNav(); renderGrid(); renderCart(); renderAbout(); renderContacts();
+  $('copyYear').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
