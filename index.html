@@ -73,9 +73,9 @@
       gap: 12px;
     }
     .brand-logo {
-      width: 56px;
-      height: 56px;
-      border-radius: 14px;
+      width: 84px;
+      height: 84px;
+      border-radius: 16px;
       background: #fff;
       padding: 4px;
       object-fit: contain;
@@ -417,7 +417,7 @@
     }
       /* Side menu + layout */
     .layout { display: grid; grid-template-columns: 270px 1fr; gap: 20px; align-items: start; margin-top: 20px; }
-    .sidebar { position: sticky; top: 96px; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); max-height: calc(100vh - 116px); overflow-y: auto; }
+    .sidebar { position: sticky; top: 124px; background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 12px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); max-height: calc(100vh - 144px); overflow-y: auto; }
     .side-head { display: none; justify-content: space-between; align-items: center; font-weight: 900; padding: 4px 6px 10px; }
     .nav-btn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; border-radius: 10px; border: none; background: none; font-weight: 800; font-size: 0.93rem; cursor: pointer; text-align: right; color: var(--text); }
     .nav-btn:hover { background: #f1f5f9; }
@@ -432,7 +432,7 @@
     .nav-sub button.active { color: var(--text); background: #f1f5f9; font-weight: 900; }
     .nav-sep { height: 1px; background: var(--border); margin: 8px 0; }
     .menu-toggle { display: none; background: #fff; color: var(--text); border: none; padding: 9px 13px; border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 1rem; }
-    .panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-top: 26px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); scroll-margin-top: 100px; }
+    .panel { background: #fff; border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-top: 26px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04); scroll-margin-top: 130px; }
     .panel h2 { font-size: 1.18rem; font-weight: 900; margin-bottom: 10px; }
     .panel p { color: var(--muted); font-size: 0.95rem; margin-bottom: 8px; }
     .phone-list { display: grid; gap: 8px; margin-top: 10px; }
@@ -442,6 +442,13 @@
     .phone-row .acts a { padding: 6px 12px; border-radius: 9px; font-size: 0.85rem; font-weight: 800; color: #fff; }
     .a-call { background: var(--med); }
     .a-wa { background: var(--wa); }
+    @media (max-width: 600px) {
+      .brand-logo { width: 72px; height: 72px; border-radius: 14px; }
+      .top-header { position: static; }
+      .header-btns { position: fixed; bottom: 0; left: 0; right: 0; z-index: 45; background: #fff; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12); justify-content: space-between; gap: 8px; }
+      .header-btns > * { flex: 1; text-align: center; border: 1.5px solid var(--border); }
+      .header-btns .btn-wa-top { border-color: var(--cta); }
+    }
     @media (max-width: 900px) {
       .layout { grid-template-columns: 1fr; }
       .menu-toggle { display: inline-block; }
