@@ -34,13 +34,13 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 90px;
+      padding-bottom: 40px;
     }
 
     header {
       background: linear-gradient(135deg, var(--primary-dark), var(--primary));
       color: #fff;
-      padding: 18px 16px;
+      padding: 16px;
       position: sticky;
       top: 0;
       z-index: 30;
@@ -57,14 +57,41 @@
       gap: 14px;
     }
 
-    .brand h1 {
-      font-size: 1.3rem;
-      font-weight: 800;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
     }
 
-    .brand p {
+    .logo-box {
+      width: 75px;
+      height: 75px;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
+    }
+
+    .logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-text h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .brand-text p {
       font-size: 0.88rem;
-      opacity: 0.92;
+      opacity: 0.95;
     }
 
     .header-actions {
@@ -118,7 +145,7 @@
       gap: 12px;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     .categories {
@@ -158,8 +185,8 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
     }
 
     .card {
@@ -171,23 +198,30 @@
       flex-direction: column;
       justify-content: space-between;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
     }
 
     .product-img-wrap {
       width: 100%;
       height: 190px;
-      background: #f1f5f9;
+      background: #ffffff;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
       border-bottom: 1px solid var(--border);
+      padding: 12px;
     }
 
     .product-img-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
     }
 
     .card-body {
@@ -235,17 +269,18 @@
     }
 
     .price {
-      font-size: 1.08rem;
+      font-size: 1.1rem;
       font-weight: 800;
       color: var(--primary-dark);
     }
 
     .cart-panel {
-      margin-top: 32px;
+      margin-top: 36px;
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
       padding: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
 
     .cart-panel h2 {
@@ -303,7 +338,7 @@
     }
 
     footer {
-      margin-top: 36px;
+      margin-top: 40px;
       background: #0f172a;
       color: #e2e8f0;
       padding: 24px 16px;
@@ -338,8 +373,13 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <h1>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل</h1>
-        <p>إدفيينا - البحيرة | توريد طبي وعناية وتجميل</p>
+        <div class="logo-box">
+          <img id="store-logo" src="logo.png" alt="شعار مؤسسة لاكسا" />
+        </div>
+        <div class="brand-text">
+          <h1>مؤسسة لاكسا للمستلزمات الطبية ومنتجات التجميل</h1>
+          <p>إدفيينا - البحيرة | توريد طبي وعناية وتجميل</p>
+        </div>
       </div>
       <div class="header-actions">
         <a href="#cart-section" class="btn btn-cart">
@@ -409,8 +449,6 @@
 
   <script>
     const WHATSAPP_NUMBER = "201555700711";
-    const FALLBACK_SRC =
-      "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='220'%3E%3Crect width='400' height='220' fill='%23e2e8f0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23475569' font-size='16' font-family='Arial'%3ELaxa Medical%3C/text%3E%3C/svg%3E";
 
     const products = [
       {
@@ -418,7 +456,7 @@
         name: "جهاز قياس ضغط الدم الرقمي للذراع",
         category: "أجهزة قياس طبية",
         price: 950,
-        image: "images/bp-digital.jpg",
+        image: "https://images.unsplash.com/photo-1631549916768-4119b2e5f926?auto=format&fit=crop&w=400&q=80",
         desc: "شاشة رقمية كبيرة وذاكرة قراءات للعيادات والاستخدام المنزلي."
       },
       {
@@ -426,7 +464,7 @@
         name: "جهاز قياس ضغط زئبقي + سماعة طبية",
         category: "أجهزة قياس طبية",
         price: 1150,
-        image: "images/bp-mercury.jpg",
+        image: "https://images.unsplash.com/photo-1584982751601-97dcc096659c?auto=format&fit=crop&w=400&q=80",
         desc: "دقة عالية معتمدة للأطباء والتمريض والعيادات."
       },
       {
@@ -434,7 +472,7 @@
         name: "جهاز قياس سكر الدم مع 50 شريط",
         category: "أجهزة قياس طبية",
         price: 540,
-        image: "images/glucometer.jpg",
+        image: "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&w=400&q=80",
         desc: "قياس سريع مع قلم وخز وإبر معقمة لمتابعة السكر اليومية."
       },
       {
@@ -442,44 +480,182 @@
         name: "جهاز قياس نسبة الأكسجين بالدم",
         category: "أجهزة قياس طبية",
         price: 290,
-        image: "images/oximeter.jpg",
+        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=400&q=80",
         desc: "قياس تشبع الأكسجين ونبض القلب بدقة وسهولة."
       },
       {
         id: 5,
-        name: "ترمومتر طبي رقمي سريع",
-        category: "أجهزة قياس طبية",
-        price: 160,
-        image: "images/thermometer.jpg",
-        desc: "قراءة فورية لدرجة الحرارة للأطفال والكبار."
-      },
-      {
-        id: 6,
         name: "جهاز استنشاق بخار (نيبولايزر)",
         category: "رعاية تنفسية وحركة",
         price: 890,
-        image: "images/nebulizer.jpg",
+        image: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?auto=format&fit=crop&w=400&q=80",
         desc: "مزود بقناع للكبار وقناع للأطفال وفلتر هواء احتياطي."
       },
       {
+        id: 6,
+        name: "سيروم ترطيب ونضارة للبشرة",
+        category: "منتجات تجميل",
+        price: 310,
+        image: "https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=400&q=80",
+        desc: "تركيبة خفيفة لترطيب البشرة ومنحها إشراقة يومية."
+      },
+      {
         id: 7,
-        name: "كرسي متحرك طبي قابل للطي",
-        category: "رعاية تنفسية وحركة",
-        price: 4200,
-        image: "images/wheelchair.jpg",
-        desc: "هيكل متين وخفيف الوزن مع مساند مريحة وفرامل أمان."
+        name: "ترمومتر طبي رقمي سريع",
+        category: "أجهزة قياس طبية",
+        price: 160,
+        image: "https://images.unsplash.com/photo-1584036561566-baf8f5f1b144?auto=format&fit=crop&w=400&q=80",
+        desc: "قراءة فورية لدرجة الحرارة للأطفال والكبار."
       },
       {
         id: 8,
-        name: "مشاية طبية ألومنيوم وعكاز رباعي",
+        name: "كرسي متحرك طبي قابل للطي",
         category: "رعاية تنفسية وحركة",
-        price: 680,
-        image: "images/walker.jpg",
-        desc: "قابلة لضبط الارتفاع والطي لدعم الحركة بأمان."
+        price: 4200,
+        image: "https://images.unsplash.com/photo-1586773860418-d37222d8fce3?auto=format&fit=crop&w=400&q=80",
+        desc: "هيكل متين وخفيف الوزن مع مساند مريحة وفرامل أمان."
       },
       {
         id: 9,
-        name: "مرتبة هوائية طبية لمنع قرح الفراش",
-        category: "رعاية تنفسية وحركة",
-        price: 1350,
-        image
+        name: "علبة قفازات طبية (100 قطعة)",
+        category: "مستلزمات عيادات وطوارئ",
+        price: 240,
+        image: "https://images.unsplash.com/photo-1584634731339-252c581abfc5?auto=format&fit=crop&w=400&q=80",
+        desc: "خامات عالية الجودة للعيادات والصيدليات والمعامل."
+      },
+      {
+        id: 10,
+        name: "حقيبة إسعافات أولية متكاملة",
+        category: "مستلزمات عيادات وطوارئ",
+        price: 450,
+        image: "https://images.unsplash.com/photo-1603398938378-e54eab446dde?auto=format&fit=crop&w=400&q=80",
+        desc: "شاش معقم، أربطة ضاغطة، مطهرات، ولاصقات طبية."
+      },
+      {
+        id: 11,
+        name: "واقي شمس SPF 50 للبشرة",
+        category: "منتجات تجميل",
+        price: 360,
+        image: "https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=400&q=80",
+        desc: "حماية فعالة بملمس غير دهني مناسب للنهار."
+      }
+    ];
+
+    let selectedCategory = "الكل";
+    let searchQuery = "";
+    let cart = [];
+
+    const gridEl = document.getElementById("products-grid");
+    const cartItemsEl = document.getElementById("cart-items");
+    const cartCountEl = document.getElementById("cart-count");
+    const cartTotalEl = document.getElementById("cart-total");
+
+    function renderProducts() {
+      const filtered = products.filter((p) => {
+        const matchCat = selectedCategory === "الكل" || p.category === selectedCategory;
+        const matchSearch =
+          p.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          p.desc.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchCat && matchSearch;
+      });
+
+      gridEl.innerHTML = filtered
+        .map(
+          (p) => `
+          <div class="card">
+            <div class="product-img-wrap">
+              <img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x220/f1f5f9/0f766e?text=Laxa+Medical'" />
+            </div>
+            <div class="card-body">
+              <span class="badge ${p.category === "منتجات تجميل" ? "beauty" : ""}">${p.category}</span>
+              <h3>${p.name}</h3>
+              <p>${p.desc}</p>
+              <div class="price-row">
+                <span class="price">${p.price} ج.م</span>
+                <button class="btn btn-red" type="button" onclick="addToCart(${p.id})">أضف للسلة</button>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function addToCart(id) {
+      const product = products.find((item) => item.id === id);
+      if (!product) return;
+
+      const existing = cart.find((item) => item.id === id);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ ...product, qty: 1 });
+      }
+      renderCart();
+    }
+
+    function updateQty(id, delta) {
+      const item = cart.find((i) => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter((i) => i.id !== id);
+      }
+      renderCart();
+    }
+
+    function renderCart() {
+      const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+      cartCountEl.textContent = totalCount;
+      cartTotalEl.textContent = totalPrice;
+
+      if (cart.length === 0) {
+        cartItemsEl.innerHTML = `<p style="color: var(--muted);">السلة فارغة حالياً. أضف منتجات لبدء الطلب.</p>`;
+        return;
+      }
+
+      cartItemsEl.innerHTML = cart
+        .map(
+          (item) => `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <div style="color: var(--muted); font-size: 0.88rem;">${item.price} ج.م للقطعة</div>
+            </div>
+            <div class="qty-controls">
+              <button class="qty-btn" type="button" onclick="updateQty(${item.id}, -1)">-</button>
+              <span>${item.qty}</span>
+              <button class="qty-btn" type="button" onclick="updateQty(${item.id}, 1)">+</button>
+              <strong style="min-width: 75px; text-align: left;">${item.price * item.qty} ج.م</strong>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    document.querySelectorAll(".cat-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".cat-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedCategory = btn.dataset.cat;
+        renderProducts();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", (e) => {
+      searchQuery = e.target.value.trim();
+      renderProducts();
+    });
+
+    document.getElementById("send-whatsapp-btn").addEventListener("click", () => {
+      if (cart.length === 0) {
+        alert("يرجى إضافة منتج واحد على الأقل إلى السلة قبل إرسال الطلب.");
+        return;
+      }
+
+      const name = document.getElementById("customer-name").value.trim() || "غير محدد";
+      const phone = document.getElementById("customer-phone").value.trim() || "غير محدد";
+      const address = document.getElement
