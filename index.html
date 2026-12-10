@@ -40,11 +40,11 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      padding-bottom: 70px;
+      padding-bottom: 76px;
     }
     a { text-decoration: none; color: inherit; }
     button, input { font-family: 'Cairo', sans-serif; }
-    .container { width: min(1220px, 92%); margin: 0 auto; }
+    .container { width: min(1260px, 93%); margin: 0 auto; }
 
     header.top-header {
       background: linear-gradient(90deg, var(--med-dark), var(--med));
@@ -68,8 +68,8 @@
       gap: 12px;
     }
     .brand-logo {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 12px;
       background: #fff;
       padding: 3px;
@@ -114,14 +114,15 @@
       background: #fff;
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 14px;
+      padding: 16px;
       margin: 18px 0;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
     }
     .type-tabs {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .type-tab {
       padding: 10px 12px;
@@ -164,27 +165,92 @@
       border-radius: 10px;
       border: 1.5px solid var(--border);
       font-size: 0.92rem;
-      margin-bottom: 10px;
+      margin-bottom: 14px;
     }
-    .sub-pills {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .sub-pill {
-      padding: 5px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: #fff;
+
+    .sub-group-title {
+      font-size: 0.85rem;
+      font-weight: 800;
       color: var(--muted);
-      font-weight: 700;
-      font-size: 0.8rem;
-      cursor: pointer;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
-    .sub-pill.active {
-      background: var(--text);
+    .icon-cats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .cat-icon-btn {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .cat-icon-btn:hover { transform: translateY(-1px); }
+    .cat-icon-btn .ico {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      background: #f1f5f9;
+      flex-shrink: 0;
+    }
+    .cat-icon-btn .lbl {
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+      flex: 1;
+    }
+    .cat-icon-btn .cnt {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: #f1f5f9;
+      color: var(--muted);
+    }
+    .cat-icon-btn.med-cat {
+      border-color: var(--med-border);
+      background: var(--med-soft);
+    }
+    .cat-icon-btn.med-cat .ico { background: #ccfbf1; }
+    .cat-icon-btn.med-cat.active {
+      background: var(--med);
+      border-color: var(--med);
       color: #fff;
-      border-color: var(--text);
+    }
+    .cat-icon-btn.med-cat.active .lbl,
+    .cat-icon-btn.med-cat.active .cnt {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
+    }
+    .cat-icon-btn.beauty-cat {
+      border-color: var(--beauty-border);
+      background: var(--beauty-soft);
+    }
+    .cat-icon-btn.beauty-cat .ico { background: #fce7f3; }
+    .cat-icon-btn.beauty-cat.active {
+      background: var(--beauty);
+      border-color: var(--beauty);
+      color: #fff;
+    }
+    .cat-icon-btn.beauty-cat.active .lbl,
+    .cat-icon-btn.beauty-cat.active .cnt {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.2);
     }
 
     .sec-head {
@@ -192,6 +258,8 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 12px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .sec-head h2 {
       font-size: 1.15rem;
@@ -230,9 +298,10 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 8px;
+      gap: 6px;
     }
     .cat-tag {
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       font-weight: 800;
       padding: 2px 9px;
       border-radius: 999px;
@@ -249,14 +318,15 @@
       font-size: 0.72rem;
       font-weight: 800;
       color: var(--muted);
+      white-space: nowrap;
     }
     .card h3 {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 800;
       margin-bottom: 5px;
     }
     .card p {
-      font-size: 0.83rem;
+      font-size: 0.82rem;
       color: var(--muted);
       margin-bottom: 12px;
     }
@@ -379,6 +449,7 @@
     @media (max-width: 760px) {
       .type-tabs { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr; }
+      .icon-cats-grid { grid-template-columns: repeat(2, 1fr); }
     }
   </style>
 </head>
@@ -403,17 +474,17 @@
   <main class="container">
     <section class="filters-box">
       <div class="type-tabs">
-        <button type="button" class="type-tab active" data-type="all">الكل (36)</button>
-        <button type="button" class="type-tab" data-type="medical">المستلزمات الطبية (20)</button>
-        <button type="button" class="type-tab" data-type="beauty">مستحضرات التجميل (16)</button>
+        <button type="button" class="type-tab active" data-type="all" id="tabAll">الكل (307)</button>
+        <button type="button" class="type-tab" data-type="medical" id="tabMed">المستلزمات الطبية (153)</button>
+        <button type="button" class="type-tab" data-type="beauty" id="tabBeauty">مستحضرات التجميل (154)</button>
       </div>
       <input type="search" class="search-input" id="searchInput" placeholder="ابحث عن مستلزم طبي أو مستحضر تجميل..." />
-      <div class="sub-pills" id="subPills"></div>
+      <div id="iconCatsContainer"></div>
     </section>
 
     <div class="sec-head">
       <h2 id="secTitle">جميع المنتجات</h2>
-      <span id="secCount">36 منتج</span>
+      <span id="secCount">307 منتج</span>
     </div>
 
     <div class="grid" id="productsGrid"></div>
@@ -462,203 +533,292 @@
   <script>
     const WA_NUM = "201555700711";
     const PRODUCTS = [
-      { id: 1, type: "medical", sub: "أجهزة قياس طبية", name: "جهاز قياس ضغط الدم الرقمي للذراع", price: 950, desc: "شاشة رقمية كبيرة وذاكرة قراءات للعيادات والاستخدام المنزلي." },
-      { id: 2, type: "medical", sub: "أجهزة قياس طبية", name: "جهاز قياس ضغط زئبقي + سماعة طبية", price: 1150, desc: "دقة عالية معتمدة للأطباء والتمريض والعيادات." },
-      { id: 3, type: "medical", sub: "أجهزة قياس طبية", name: "جهاز قياس سكر الدم مع 50 شريط", price: 540, desc: "قياس سريع مع قلم وخز وإبر معقمة لمتابعة السكر اليومية." },
-      { id: 4, type: "medical", sub: "أجهزة قياس طبية", name: "جهاز قياس نسبة الأكسجين بالدم", price: 290, desc: "قياس تشبع الأكسجين ونبض القلب بدقة وسهولة." },
-      { id: 5, type: "medical", sub: "أجهزة قياس طبية", name: "ترمومتر طبي رقمي سريع", price: 140, desc: "قراءة فورية لدرجة الحرارة للأطفال والكبار." },
-      { id: 6, type: "medical", sub: "رعاية تنفسية وحركة", name: "جهاز استنشاق بخار (نيبولايزر)", price: 1250, desc: "مزود بقناع كبار وقناع أطفال وفلتر هواء احتياطي." },
-      { id: 7, type: "medical", sub: "رعاية تنفسية وحركة", name: "كرسي متحرك طبي قابل للطي", price: 4200, desc: "هيكل متين وخفيف الوزن مع مساند قدم قابلة للرفع." },
-      { id: 8, type: "medical", sub: "رعاية تنفسية وحركة", name: "مشاية طبية ألومنيوم وعكاز رباعي", price: 680, desc: "ثبات عالٍ وارتفاع قابل للتعديل لدعم الحركة." },
-      { id: 9, type: "medical", sub: "وقاية وتعقيم", name: "كمامات طبية 3 طبقات (علبة 50 قطعة)", price: 65, desc: "ترشيح عالي ودعامة أنف مرنة للاستخدام الطبي واليومي." },
-      { id: 10, type: "medical", sub: "وقاية وتعقيم", name: "قفازات فحص لاتكس بدون بودرة (100 قطعة)", price: 240, desc: "مرونة عالية ومقاومة للتمزق للعيادات والمستشفيات." },
-      { id: 11, type: "medical", sub: "وقاية وتعقيم", name: "قفازات نيتريل طبية زرقاء (100 قطعة)", price: 290, desc: "خالية من اللاتكس ومناسبة للبشرة الحساسة." },
-      { id: 12, type: "medical", sub: "وقاية وتعقيم", name: "كحول إيثيلي طبي مطهر 70% (1 لتر)", price: 75, desc: "مطهر سريع الجفاف للأيدي والأسطح والأدوات." },
-      { id: 13, type: "medical", sub: "وقاية وتعقيم", name: "محلول بيتادين مطهر للجروح (200 مل)", price: 55, desc: "مطهر واسع المجال لتعقيم الجروح والغيارات." },
-      { id: 14, type: "medical", sub: "وقاية وتعقيم", name: "جاون طبي معقم للاستخدام الواحد", price: 35, desc: "رداء واقٍ من السوائل بخامة غير منسوجة مريحة." },
-      { id: 15, type: "medical", sub: "غيارات وجروح", name: "شاش طبي معقم 10×10 سم", price: 45, desc: "كمادات شاش قطني عالي الامتصاص ومعقمة." },
-      { id: 16, type: "medical", sub: "غيارات وجروح", name: "قطن طبي مبروم (500 جم)", price: 85, desc: "قطن طبي نقي 100% ناعم وعالي الامتصاص." },
-      { id: 17, type: "medical", sub: "غيارات وجروح", name: "بلاستر طبي حريري لاصق (5 سم)", price: 32, desc: "ثبات قوي ولطيف على الجلد وسهل القطع." },
-      { id: 18, type: "medical", sub: "حقن ومستهلكات", name: "سرنجات طبية 3 سم معقمة (100 سرنجة)", price: 195, desc: "سن رفيع ومكبس سلس للاستخدام لمرة واحدة." },
-      { id: 19, type: "medical", sub: "حقن ومستهلكات", name: "سرنجات طبية 5 سم معقمة (100 سرنجة)", price: 215, desc: "معقمة ومطابقة للمواصفات الطبية للمنشآت." },
-      { id: 20, type: "medical", sub: "حقن ومستهلكات", name: "كانيولا وريدية طبية (علبة 50 قطعة)", price: 380, desc: "قسطرة وريدية بأجنحة تثبيت وصمام حقن." },
-      { id: 21, type: "beauty", sub: "العناية بالبشرة", name: "غسول وجه رغوي للبشرة الدهنية والمختلطة", price: 165, desc: "ينظف المسام بعمق ويزيل الدهون الزائدة دون جفاف." },
-      { id: 22, type: "beauty", sub: "العناية بالبشرة", name: "واقي شمس SPF 50+ حماية واسعة المدى", price: 245, desc: "حماية عالية بقوام خفيف سريع الامتصاص." },
-      { id: 23, type: "beauty", sub: "العناية بالبشرة", name: "سيروم فيتامين C لنضارة البشرة", price: 280, desc: "يساعد على توحيد لون البشرة ومنحها إشراقة صحية." },
-      { id: 24, type: "beauty", sub: "العناية بالبشرة", name: "كريم مرطب مكثف بالسيراميد والبانثينول", price: 145, desc: "ترطيب عميق يدوم 24 ساعة للبشرة الجافة والحساسة." },
-      { id: 25, type: "beauty", sub: "العناية بالبشرة", name: "ماء ميسيلار مزيل للمكياج", price: 135, desc: "يزيل المكياج والشوائب بلطف دون تهيج." },
-      { id: 26, type: "beauty", sub: "العناية بالشعر", name: "شامبو طبي خالٍ من السلفات", price: 175, desc: "يحافظ على ترطيب الشعر وفروة الرأس." },
-      { id: 27, type: "beauty", sub: "العناية بالشعر", name: "حمام كريم بزبدة الشيا وزيت الأرجان", price: 160, desc: "يغذي الشعر ويقلل التقصف والهيشان." },
-      { id: 28, type: "beauty", sub: "العناية بالشعر", name: "سيروم حماية الشعر من الحرارة", price: 190, desc: "يمنح الشعر نعومة ولمعاناً ويسهل التصفيف." },
-      { id: 29, type: "beauty", sub: "العناية بالشعر", name: "لوشن مقوي لبصيلات الشعر بالكافيين", price: 230, desc: "يدعم قوة الشعر ويقلل التساقط." },
-      { id: 30, type: "beauty", sub: "العناية بالجسم", name: "لوشن مرطب للجسم بزبدة الكاكاو", price: 150, desc: "ترطيب ناعم وملمس مخملي للجسم." },
-      { id: 31, type: "beauty", sub: "العناية بالجسم", name: "كريم يدين طبي بالجلسرين واليوريا", price: 85, desc: "يعالج جفاف اليدين الناتج عن التعقيم والغسيل." },
-      { id: 32, type: "beauty", sub: "العناية بالجسم", name: "مزيل عرق طبي خالٍ من الكحول", price: 115, desc: "حماية لطيفة تدوم طويلاً دون اسمرار." },
-      { id: 33, type: "beauty", sub: "العناية بالجسم", name: "غسول استحمام مرطب للبشرة الحساسة", price: 140, desc: "تركيبة لطيفة تحافظ على رطوبة الجلد." },
-      { id: 34, type: "beauty", sub: "عناية الأطفال", name: "شامبو أطفال لطيف لا يسبب الدموع", price: 110, desc: "تركيبة ناعمة مناسبة لبشرة وشعر الأطفال." },
-      { id: 35, type: "beauty", sub: "عناية الأطفال", name: "كريم حفاض بأكسيد الزنك", price: 95, desc: "يهدئ الجلد ويوفر طبقة حماية لطيفة." },
-      { id: 36, type: "beauty", sub: "عناية الأطفال", name: "مناديل مبللة للأطفال خالية من العطور", price: 55, desc: "ناعمة ولطيفة على بشرة الأطفال الحساسة." }
-    ];
-
-    let curType = "all", curSub = "all", curSearch = "", cart = [];
-    try { cart = JSON.parse(localStorage.getItem("laxa_cart_v3") || "[]"); } catch (e) { cart = []; }
-
-    const gridEl = document.getElementById("productsGrid");
-    const pillsEl = document.getElementById("subPills");
-    const searchEl = document.getElementById("searchInput");
-    const titleEl = document.getElementById("secTitle");
-    const countEl = document.getElementById("secCount");
-
-    function drawSubs() {
-      const base = curType === "all" ? PRODUCTS : PRODUCTS.filter(p => p.type === curType);
-      const subs = Array.from(new Set(base.map(p => p.sub)));
-      let html = `<button type="button" class="sub-pill ${curSub === "all" ? "active" : ""}" data-sub="all">الكل</button>`;
-      for (let i = 0; i < subs.length; i++) {
-        const s = subs[i];
-        html += `<button type="button" class="sub-pill ${curSub === s ? "active" : ""}" data-sub="${s}">${s}</button>`;
-      }
-      pillsEl.innerHTML = html;
-      pillsEl.querySelectorAll(".sub-pill").forEach(btn => {
-        btn.addEventListener("click", () => {
-          curSub = btn.getAttribute("data-sub");
-          drawSubs();
-          drawGrid();
-        });
-      });
-    }
-
-    function drawGrid() {
-      const q = curSearch.trim().toLowerCase();
-      const filtered = PRODUCTS.filter(p => {
-        const okT = curType === "all" || p.type === curType;
-        const okS = curSub === "all" || p.sub === curSub;
-        const okQ = !q || p.name.toLowerCase().indexOf(q) !== -1 || p.sub.toLowerCase().indexOf(q) !== -1 || p.desc.toLowerCase().indexOf(q) !== -1;
-        return okT && okS && okQ;
-      });
-
-      if (curType === "medical") titleEl.textContent = curSub === "all" ? "المستلزمات الطبية" : "المستلزمات الطبية - " + curSub;
-      else if (curType === "beauty") titleEl.textContent = curSub === "all" ? "مستحضرات التجميل" : "مستحضرات التجميل - " + curSub;
-      else titleEl.textContent = curSub === "all" ? "جميع المنتجات" : curSub;
-
-      countEl.textContent = filtered.length + " منتج";
-
-      if (!filtered.length) {
-        gridEl.innerHTML = `<div style="grid-column:1/-1;background:#fff;padding:24px;border-radius:14px;text-align:center;color:#475569;font-weight:700;">لا توجد منتجات مطابقة.</div>`;
-        return;
-      }
-
-      gridEl.innerHTML = filtered.map(p => {
-        const isMed = p.type === "medical";
-        return `
-          <article class="card ${isMed ? "med-card" : "beauty-card"}">
-            <div>
-              <div class="badge-row">
-                <span class="cat-tag">${p.sub}</span>
-                <span class="dept-tag">${isMed ? "طبي" : "تجميل"}</span>
-              </div>
-              <h3>${p.name}</h3>
-              <p>${p.desc}</p>
-            </div>
-            <div class="card-foot">
-              <span class="price">${p.price} ج.م</span>
-              <button type="button" class="btn-add" onclick="addToCart(${p.id})">أضف للسلة</button>
-            </div>
-          </article>
-        `;
-      }).join("");
-    }
-
-    function syncCart() {
-      try { localStorage.setItem("laxa_cart_v3", JSON.stringify(cart)); } catch (e) {}
-      let totalQty = 0, totalPrice = 0, rowsHtml = "";
-      for (let i = 0; i < cart.length; i++) {
-        const c = cart[i];
-        const prod = PRODUCTS.find(p => p.id === c.id);
-        if (!prod) continue;
-        totalQty += c.qty;
-        const sub = prod.price * c.qty;
-        totalPrice += sub;
-        rowsHtml += `
-          <div class="cart-row">
-            <div>
-              <div style="font-weight:800;font-size:0.88rem;">${prod.name}</div>
-              <div style="color:#475569;font-size:0.78rem;">${sub} ج.م</div>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;">
-              <button type="button" onclick="chgQty(${prod.id},-1)" style="width:24px;height:24px;font-weight:800;cursor:pointer;">-</button>
-              <strong>${c.qty}</strong>
-              <button type="button" onclick="chgQty(${prod.id},1)" style="width:24px;height:24px;font-weight:800;cursor:pointer;">+</button>
-            </div>
-          </div>
-        `;
-      }
-      document.getElementById("cartCount").textContent = totalQty;
-      document.getElementById("drawerBody").innerHTML = rowsHtml || `<p style="text-align:center;color:#475569;margin-top:20px;font-weight:700;">السلة فارغة</p>`;
-      document.getElementById("drawerTotal").textContent = totalPrice + " ج.م";
-    }
-
-    window.addToCart = function(id) {
-      const f = cart.find(x => x.id === id);
-      if (f) f.qty += 1;
-      else cart.push({ id: id, qty: 1 });
-      syncCart();
-    };
-
-    window.chgQty = function(id, d) {
-      const idx = cart.findIndex(x => x.id === id);
-      if (idx === -1) return;
-      cart[idx].qty += d;
-      if (cart[idx].qty <= 0) cart.splice(idx, 1);
-      syncCart();
-    };
-
-    document.querySelectorAll(".type-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".type-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        curType = btn.getAttribute("data-type");
-        curSub = "all";
-        drawSubs();
-        drawGrid();
-      });
-    });
-
-    searchEl.addEventListener("input", e => {
-      curSearch = e.target.value;
-      drawGrid();
-    });
-
-    const drawerEl = document.getElementById("drawer");
-    const backdropEl = document.getElementById("backdrop");
-    document.getElementById("openCartBtn").addEventListener("click", () => {
-      drawerEl.classList.add("open");
-      backdropEl.classList.add("open");
-    });
-    function closeDrawer() {
-      drawerEl.classList.remove("open");
-      backdropEl.classList.remove("open");
-    }
-    document.getElementById("closeCartBtn").addEventListener("click", closeDrawer);
-    backdropEl.addEventListener("click", closeDrawer);
-
-    document.getElementById("sendWaBtn").addEventListener("click", () => {
-      if (!cart.length) return;
-      let total = 0, lines = [];
-      for (let i = 0; i < cart.length; i++) {
-        const c = cart[i];
-        const prod = PRODUCTS.find(p => p.id === c.id);
-        if (!prod) continue;
-        const sub = prod.price * c.qty;
-        total += sub;
-        lines.push((lines.length + 1) + ". " + prod.name + " × " + c.qty + " = " + sub + " ج.م");
-      }
-      const msg = "السلام عليكم مؤسسة لاكسا، طلب توريد:\n" + lines.join("\n") + "\nالإجمالي: " + total + " ج.م";
-      window.open("https://wa.me/" + WA_NUM + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
-    });
-
-    drawSubs();
-    drawGrid();
-    syncCart();
-  </script>
-</body>
-</html>
+      {"id": 1, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس ضغط الدم الرقمي", "price": 950, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 2, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس ضغط الدم الزئبقي", "price": 1200, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 3, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس السكر", "price": 550, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 4, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس الأكسجين (Pulse Oximeter)", "price": 320, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 5, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس الحرارة الرقمي", "price": 150, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 6, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس الحرارة بالأشعة تحت الحمراء", "price": 650, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 7, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز النيبولايزر (جلسات البخار)", "price": 1350, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 8, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز شفط البلغم", "price": 2800, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 9, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز الأكسجين المنزلي", "price": 18500, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 10, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس الوزن", "price": 450, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 11, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "سماعة طبيب", "price": 380, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 12, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز تخطيط القلب", "price": 16500, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 13, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز صدمات القلب AED", "price": 48000, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 14, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس التنفس", "price": 4200, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 15, "type": "medical", "sub": "أجهزة طبية وأجهزة منزلية", "name": "جهاز قياس الحرارة والرطوبة الطبية", "price": 220, "desc": "صنف طبي معتمد ضمن قسم أجهزة طبية وأجهزة منزلية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 16, "type": "medical", "sub": "مستلزمات قياس السكر", "name": "شرائط قياس السكر", "price": 310, "desc": "صنف طبي معتمد ضمن قسم مستلزمات قياس السكر لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 17, "type": "medical", "sub": "مستلزمات قياس السكر", "name": "إبر وخز السكر (Lancets)", "price": 85, "desc": "صنف طبي معتمد ضمن قسم مستلزمات قياس السكر لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 18, "type": "medical", "sub": "مستلزمات قياس السكر", "name": "قلم وخز السكر", "price": 180, "desc": "صنف طبي معتمد ضمن قسم مستلزمات قياس السكر لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 19, "type": "medical", "sub": "مستلزمات قياس السكر", "name": "محلول ضبط ومعايرة السكر", "price": 160, "desc": "صنف طبي معتمد ضمن قسم مستلزمات قياس السكر لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 20, "type": "medical", "sub": "مستلزمات قياس السكر", "name": "مستلزمات أجهزة قياس السكر المستمرة", "price": 2600, "desc": "صنف طبي معتمد ضمن قسم مستلزمات قياس السكر لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 21, "type": "medical", "sub": "مستلزمات قياس السكر", "name": "علبة حفظ شرائط السكر", "price": 60, "desc": "صنف طبي معتمد ضمن قسم مستلزمات قياس السكر لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 22, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 1 مل", "price": 180, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 23, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 2 مل", "price": 190, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 24, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 3 مل", "price": 195, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 25, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 5 مل", "price": 215, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 26, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 10 مل", "price": 260, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 27, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 20 مل", "price": 340, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 28, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "سرنجة 50 مل", "price": 480, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 29, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "إبر طبية بمقاسات مختلفة", "price": 140, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 30, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "إبر أنسولين", "price": 175, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 31, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "إبر فراشة (Butterfly)", "price": 220, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 32, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "كانيولا (IV Cannula)", "price": 380, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 33, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "وصلات المحاليل", "price": 160, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 34, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "حامل محاليل", "price": 550, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 35, "type": "medical", "sub": "مستلزمات الحقن والسرنجات", "name": "أنابيب نقل السوائل الطبية", "price": 190, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الحقن والسرنجات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 36, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "شاش طبي معقم", "price": 55, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 37, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "شاش طبي غير معقم", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 38, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "قطن طبي", "price": 85, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 39, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "قطن رول", "price": 140, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 40, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "قطن كرات", "price": 75, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 41, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات طبية", "price": 40, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 42, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "لاصق طبي", "price": 35, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 43, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "بلاستر طبي", "price": 30, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 44, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "شريط ميكروبور", "price": 50, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 45, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "شريط زنك أوكسيد", "price": 65, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 46, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات جروح مقاومة للماء", "price": 60, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 47, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات حروق", "price": 110, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 48, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات جروح كبيرة", "price": 85, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 49, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات هيدروكولويد", "price": 195, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 50, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات فوم", "price": 175, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 51, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "ضمادات ألجينات", "price": 210, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 52, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "شاش فازلين", "price": 70, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 53, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "أربطة شاش", "price": 25, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 54, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "أربطة ضاغطة", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 55, "type": "medical", "sub": "مستلزمات الجروح والغيار", "name": "أكياس غيار الجروح", "price": 90, "desc": "صنف طبي معتمد ضمن قسم مستلزمات الجروح والغيار لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 56, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "كحول طبي 70%", "price": 75, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 57, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "مطهر جروح", "price": 60, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 58, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "بيتادين", "price": 65, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 59, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "محلول ملحي Normal Saline", "price": 35, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 60, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "مطهر أسطح طبية", "price": 165, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 61, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "قفازات طبية لاتكس", "price": 240, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 62, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "قفازات نيتريل", "price": 290, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 63, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "قفازات فينيل", "price": 210, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 64, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "كمامات طبية", "price": 65, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 65, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "كمامات N95", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 66, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "أغطية رأس طبية", "price": 95, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 67, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "أغطية أحذية", "price": 110, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 68, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "مريلة طبية", "price": 130, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 69, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "واقي وجه", "price": 120, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 70, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "نظارات حماية", "price": 145, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 71, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "مناديل تعقيم", "price": 85, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 72, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "أكياس نفايات طبية", "price": 120, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 73, "type": "medical", "sub": "مستلزمات التعقيم والحماية", "name": "حاويات الأدوات الحادة (Sharps Container)", "price": 75, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التعقيم والحماية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 74, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "ماسك أكسجين", "price": 55, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 75, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "قنية أنفية للأكسجين (Nasal Cannula)", "price": 35, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 76, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "أنابيب أكسجين", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 77, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "منظم أسطوانة أكسجين", "price": 950, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 78, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "أسطوانة أكسجين", "price": 6500, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 79, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "مرطب أكسجين", "price": 280, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 80, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "فلتر جهاز النيبولايزر", "price": 65, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 81, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "قناع جلسات البخار للكبار", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 82, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "قناع جلسات البخار للأطفال", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 83, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "كؤوس جهاز النيبولايزر", "price": 70, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 84, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "أنابيب شفط البلغم", "price": 40, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 85, "type": "medical", "sub": "مستلزمات التنفس والأكسجين", "name": "قساطر شفط", "price": 35, "desc": "صنف طبي معتمد ضمن قسم مستلزمات التنفس والأكسجين لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 86, "type": "medical", "sub": "العظام والدعم الطبي", "name": "جبيرة يد", "price": 140, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 87, "type": "medical", "sub": "العظام والدعم الطبي", "name": "جبيرة قدم", "price": 260, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 88, "type": "medical", "sub": "العظام والدعم الطبي", "name": "حزام ظهر طبي", "price": 320, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 89, "type": "medical", "sub": "العظام والدعم الطبي", "name": "حزام بطن", "price": 165, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 90, "type": "medical", "sub": "العظام والدعم الطبي", "name": "حزام فتق", "price": 240, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 91, "type": "medical", "sub": "العظام والدعم الطبي", "name": "دعامة ركبة", "price": 185, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 92, "type": "medical", "sub": "العظام والدعم الطبي", "name": "دعامة كاحل", "price": 130, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 93, "type": "medical", "sub": "العظام والدعم الطبي", "name": "دعامة رسغ", "price": 115, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 94, "type": "medical", "sub": "العظام والدعم الطبي", "name": "دعامة رقبة", "price": 150, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 95, "type": "medical", "sub": "العظام والدعم الطبي", "name": "رباط ضاغط للركبة", "price": 95, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 96, "type": "medical", "sub": "العظام والدعم الطبي", "name": "عكازات طبية", "price": 490, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 97, "type": "medical", "sub": "العظام والدعم الطبي", "name": "مشاية طبية", "price": 780, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 98, "type": "medical", "sub": "العظام والدعم الطبي", "name": "عصا مشي", "price": 220, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 99, "type": "medical", "sub": "العظام والدعم الطبي", "name": "كرسي متحرك", "price": 4200, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 100, "type": "medical", "sub": "العظام والدعم الطبي", "name": "كرسي حمام", "price": 1650, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 101, "type": "medical", "sub": "العظام والدعم الطبي", "name": "مرتبة هوائية طبية", "price": 3100, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 102, "type": "medical", "sub": "العظام والدعم الطبي", "name": "وسادة طبية لمنع قرح الفراش", "price": 420, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 103, "type": "medical", "sub": "العظام والدعم الطبي", "name": "أحذية طبية", "price": 650, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 104, "type": "medical", "sub": "العظام والدعم الطبي", "name": "فرش طبي للقدم", "price": 160, "desc": "صنف طبي معتمد ضمن قسم العظام والدعم الطبي لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 105, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "حفاضات كبار السن", "price": 280, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 106, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "حفاضات أطفال طبية", "price": 240, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 107, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "مفارش سرير طبية", "price": 195, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 108, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "مشمع طبي", "price": 160, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 109, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "مفارش امتصاص السوائل", "price": 180, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 110, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "قسطرة بولية", "price": 85, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 111, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "أكياس تجميع البول", "price": 35, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 112, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "أكياس تجميع البراز", "price": 120, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 113, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "أوعية جمع البول", "price": 25, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 114, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "مبولة رجالية", "price": 65, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 115, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "قمع تبول نسائي", "price": 55, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 116, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "حوض غسيل المرضى", "price": 140, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 117, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "أدوات العناية بمرضى الفراش", "price": 290, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 118, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "أنابيب تغذية", "price": 55, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 119, "type": "medical", "sub": "رعاية المرضى وكبار السن", "name": "أكياس تغذية معوية", "price": 75, "desc": "صنف طبي معتمد ضمن قسم رعاية المرضى وكبار السن لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 120, "type": "medical", "sub": "مستلزمات العيادات", "name": "خافض لسان خشبي", "price": 55, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 121, "type": "medical", "sub": "مستلزمات العيادات", "name": "أعواد فحص الحلق", "price": 45, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 122, "type": "medical", "sub": "مستلزمات العيادات", "name": "منظار أذن", "price": 1450, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 123, "type": "medical", "sub": "مستلزمات العيادات", "name": "منظار عين", "price": 1850, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 124, "type": "medical", "sub": "مستلزمات العيادات", "name": "أدوات فحص الأنف", "price": 390, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 125, "type": "medical", "sub": "مستلزمات العيادات", "name": "مصباح فحص", "price": 320, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 126, "type": "medical", "sub": "مستلزمات العيادات", "name": "سرير كشف طبي", "price": 8500, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 127, "type": "medical", "sub": "مستلزمات العيادات", "name": "ستارة كشف", "price": 750, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 128, "type": "medical", "sub": "مستلزمات العيادات", "name": "صواني أدوات طبية", "price": 260, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 129, "type": "medical", "sub": "مستلزمات العيادات", "name": "حاويات عينات", "price": 120, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 130, "type": "medical", "sub": "مستلزمات العيادات", "name": "أنابيب سحب الدم", "price": 220, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 131, "type": "medical", "sub": "مستلزمات العيادات", "name": "أربطة سحب الدم", "price": 65, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 132, "type": "medical", "sub": "مستلزمات العيادات", "name": "إبر سحب الدم", "price": 180, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 133, "type": "medical", "sub": "مستلزمات العيادات", "name": "شرائح ميكروسكوب", "price": 135, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 134, "type": "medical", "sub": "مستلزمات العيادات", "name": "أدوات فحص طبية أحادية الاستخدام", "price": 150, "desc": "صنف طبي معتمد ضمن قسم مستلزمات العيادات لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 135, "type": "medical", "sub": "الأم والطفل", "name": "شفاط حليب", "price": 420, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 136, "type": "medical", "sub": "الأم والطفل", "name": "أكياس تخزين الحليب", "price": 165, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 137, "type": "medical", "sub": "الأم والطفل", "name": "واقي حلمة الثدي", "price": 95, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 138, "type": "medical", "sub": "الأم والطفل", "name": "وسادة رضاعة", "price": 380, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 139, "type": "medical", "sub": "الأم والطفل", "name": "ميزان أطفال", "price": 1150, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 140, "type": "medical", "sub": "الأم والطفل", "name": "ترمومتر أطفال", "price": 160, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 141, "type": "medical", "sub": "الأم والطفل", "name": "شفاط أنف أطفال", "price": 110, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 142, "type": "medical", "sub": "الأم والطفل", "name": "سرنجات إعطاء الدواء", "price": 45, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 143, "type": "medical", "sub": "الأم والطفل", "name": "حفاضات أطفال", "price": 230, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 144, "type": "medical", "sub": "الأم والطفل", "name": "مناديل أطفال", "price": 75, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 145, "type": "medical", "sub": "الأم والطفل", "name": "كريم تسلخات", "price": 115, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 146, "type": "medical", "sub": "الأم والطفل", "name": "وسادات تغيير الحفاضات", "price": 145, "desc": "صنف طبي معتمد ضمن قسم الأم والطفل لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 147, "type": "medical", "sub": "الإسعافات الأولية", "name": "حقيبة إسعافات أولية", "price": 350, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 148, "type": "medical", "sub": "الإسعافات الأولية", "name": "مقص طبي", "price": 75, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 149, "type": "medical", "sub": "الإسعافات الأولية", "name": "ملقط طبي", "price": 55, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 150, "type": "medical", "sub": "الإسعافات الأولية", "name": "كمادات باردة", "price": 65, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 151, "type": "medical", "sub": "الإسعافات الأولية", "name": "كمادات ساخنة", "price": 75, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 152, "type": "medical", "sub": "الإسعافات الأولية", "name": "غسول عين", "price": 85, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 153, "type": "medical", "sub": "الإسعافات الأولية", "name": "بطانية إنقاذ حرارية", "price": 95, "desc": "صنف طبي معتمد ضمن قسم الإسعافات الأولية لتوريد المستشفيات والعيادات والصيدليات."},
+      {"id": 154, "type": "beauty", "sub": "العناية بالبشرة", "name": "غسول الوجه", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 155, "type": "beauty", "sub": "العناية بالبشرة", "name": "صابون الوجه", "price": 65, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 156, "type": "beauty", "sub": "العناية بالبشرة", "name": "تونر البشرة", "price": 185, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 157, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم مرطب", "price": 155, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 158, "type": "beauty", "sub": "العناية بالبشرة", "name": "سيروم فيتامين C", "price": 280, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 159, "type": "beauty", "sub": "العناية بالبشرة", "name": "سيروم الهيالورونيك", "price": 260, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 160, "type": "beauty", "sub": "العناية بالبشرة", "name": "سيروم النياسيناميد", "price": 250, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 161, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم تفتيح البشرة", "price": 220, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 162, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم إزالة التصبغات", "price": 240, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 163, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم محيط العين", "price": 210, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 164, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم ليلي", "price": 195, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 165, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم نهاري", "price": 180, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 166, "type": "beauty", "sub": "العناية بالبشرة", "name": "واقي شمس", "price": 245, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 167, "type": "beauty", "sub": "العناية بالبشرة", "name": "مقشر الوجه", "price": 160, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 168, "type": "beauty", "sub": "العناية بالبشرة", "name": "ماسكات الوجه", "price": 75, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 169, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم علاج الحبوب", "price": 175, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 170, "type": "beauty", "sub": "العناية بالبشرة", "name": "ماء ميسيلار", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 171, "type": "beauty", "sub": "العناية بالبشرة", "name": "مزيل مكياج", "price": 135, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 172, "type": "beauty", "sub": "العناية بالبشرة", "name": "لاصقات حب الشباب", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 173, "type": "beauty", "sub": "العناية بالبشرة", "name": "كريم تقشير الجسم", "price": 170, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالبشرة مناسب للصيدليات ومراكز التجميل."},
+      {"id": 174, "type": "beauty", "sub": "مستحضرات المكياج", "name": "كريم أساس Foundation", "price": 290, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 175, "type": "beauty", "sub": "مستحضرات المكياج", "name": "كونسيلر", "price": 185, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 176, "type": "beauty", "sub": "مستحضرات المكياج", "name": "بودرة وجه", "price": 170, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 177, "type": "beauty", "sub": "مستحضرات المكياج", "name": "بودرة مضغوطة", "price": 160, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 178, "type": "beauty", "sub": "مستحضرات المكياج", "name": "بلاشر", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 179, "type": "beauty", "sub": "مستحضرات المكياج", "name": "هايلايتر", "price": 155, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 180, "type": "beauty", "sub": "مستحضرات المكياج", "name": "كونتور", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 181, "type": "beauty", "sub": "مستحضرات المكياج", "name": "برونزر", "price": 160, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 182, "type": "beauty", "sub": "مستحضرات المكياج", "name": "برايمر", "price": 195, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 183, "type": "beauty", "sub": "مستحضرات المكياج", "name": "مثبت مكياج", "price": 175, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 184, "type": "beauty", "sub": "مستحضرات المكياج", "name": "أحمر شفاه", "price": 130, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 185, "type": "beauty", "sub": "مستحضرات المكياج", "name": "ملمع شفاه", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 186, "type": "beauty", "sub": "مستحضرات المكياج", "name": "محدد شفاه", "price": 75, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 187, "type": "beauty", "sub": "مستحضرات المكياج", "name": "ماسكارا", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 188, "type": "beauty", "sub": "مستحضرات المكياج", "name": "آيلاينر", "price": 120, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 189, "type": "beauty", "sub": "مستحضرات المكياج", "name": "قلم كحل", "price": 65, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 190, "type": "beauty", "sub": "مستحضرات المكياج", "name": "ظلال عيون", "price": 230, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 191, "type": "beauty", "sub": "مستحضرات المكياج", "name": "قلم حواجب", "price": 80, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 192, "type": "beauty", "sub": "مستحضرات المكياج", "name": "جل حواجب", "price": 125, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 193, "type": "beauty", "sub": "مستحضرات المكياج", "name": "رموش صناعية", "price": 90, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 194, "type": "beauty", "sub": "مستحضرات المكياج", "name": "غراء رموش", "price": 70, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 195, "type": "beauty", "sub": "مستحضرات المكياج", "name": "إسفنج مكياج", "price": 60, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 196, "type": "beauty", "sub": "مستحضرات المكياج", "name": "فرش مكياج", "price": 240, "desc": "منتج عناية وتجميل متداول ضمن قسم مستحضرات المكياج مناسب للصيدليات ومراكز التجميل."},
+      {"id": 197, "type": "beauty", "sub": "العناية بالشعر", "name": "شامبو للشعر", "price": 175, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 198, "type": "beauty", "sub": "العناية بالشعر", "name": "بلسم شعر", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 199, "type": "beauty", "sub": "العناية بالشعر", "name": "حمام كريم", "price": 160, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 200, "type": "beauty", "sub": "العناية بالشعر", "name": "ماسك شعر", "price": 185, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 201, "type": "beauty", "sub": "العناية بالشعر", "name": "زيت شعر", "price": 195, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 202, "type": "beauty", "sub": "العناية بالشعر", "name": "سيروم شعر", "price": 210, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 203, "type": "beauty", "sub": "العناية بالشعر", "name": "كريم تصفيف", "price": 150, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 204, "type": "beauty", "sub": "العناية بالشعر", "name": "كريم فرد الشعر", "price": 260, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 205, "type": "beauty", "sub": "العناية بالشعر", "name": "كريم ترطيب الشعر", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 206, "type": "beauty", "sub": "العناية بالشعر", "name": "جل شعر", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 207, "type": "beauty", "sub": "العناية بالشعر", "name": "واكس شعر", "price": 135, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 208, "type": "beauty", "sub": "العناية بالشعر", "name": "سبراي تثبيت الشعر", "price": 155, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 209, "type": "beauty", "sub": "العناية بالشعر", "name": "سبراي حماية من الحرارة", "price": 190, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 210, "type": "beauty", "sub": "العناية بالشعر", "name": "صبغات شعر", "price": 140, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 211, "type": "beauty", "sub": "العناية بالشعر", "name": "أكسجين صبغة", "price": 55, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 212, "type": "beauty", "sub": "العناية بالشعر", "name": "بودرة سحب اللون", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 213, "type": "beauty", "sub": "العناية بالشعر", "name": "حناء", "price": 65, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 214, "type": "beauty", "sub": "العناية بالشعر", "name": "أمبولات علاج الشعر", "price": 240, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 215, "type": "beauty", "sub": "العناية بالشعر", "name": "منتجات علاج القشرة", "price": 180, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 216, "type": "beauty", "sub": "العناية بالشعر", "name": "منتجات تساقط الشعر", "price": 250, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 217, "type": "beauty", "sub": "العناية بالشعر", "name": "فرش شعر", "price": 115, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 218, "type": "beauty", "sub": "العناية بالشعر", "name": "أمشاط", "price": 45, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 219, "type": "beauty", "sub": "العناية بالشعر", "name": "توك وربطات شعر", "price": 50, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالشعر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 220, "type": "beauty", "sub": "العناية بالجسم", "name": "شاور جل", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 221, "type": "beauty", "sub": "العناية بالجسم", "name": "صابون سائل", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 222, "type": "beauty", "sub": "العناية بالجسم", "name": "صابون صلب", "price": 45, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 223, "type": "beauty", "sub": "العناية بالجسم", "name": "لوشن جسم", "price": 155, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 224, "type": "beauty", "sub": "العناية بالجسم", "name": "كريم جسم", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 225, "type": "beauty", "sub": "العناية بالجسم", "name": "زبدة الجسم", "price": 190, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 226, "type": "beauty", "sub": "العناية بالجسم", "name": "زيت جسم", "price": 175, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 227, "type": "beauty", "sub": "العناية بالجسم", "name": "مقشر جسم", "price": 160, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 228, "type": "beauty", "sub": "العناية بالجسم", "name": "مزيل عرق", "price": 115, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 229, "type": "beauty", "sub": "العناية بالجسم", "name": "بودرة جسم", "price": 85, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 230, "type": "beauty", "sub": "العناية بالجسم", "name": "كريم تفتيح الجسم", "price": 195, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 231, "type": "beauty", "sub": "العناية بالجسم", "name": "كريم تشققات القدم", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 232, "type": "beauty", "sub": "العناية بالجسم", "name": "كريم اليدين", "price": 85, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 233, "type": "beauty", "sub": "العناية بالجسم", "name": "كريم القدمين", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 234, "type": "beauty", "sub": "العناية بالجسم", "name": "كريم إزالة الشعر", "price": 120, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 235, "type": "beauty", "sub": "العناية بالجسم", "name": "شمع إزالة الشعر", "price": 130, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 236, "type": "beauty", "sub": "العناية بالجسم", "name": "شرائح شمع", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 237, "type": "beauty", "sub": "العناية بالجسم", "name": "أدوات إزالة الشعر", "price": 140, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 238, "type": "beauty", "sub": "العناية بالجسم", "name": "حجر خفاف", "price": 45, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 239, "type": "beauty", "sub": "العناية بالجسم", "name": "فرشاة تنظيف الجسم", "price": 125, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالجسم مناسب للصيدليات ومراكز التجميل."},
+      {"id": 240, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "عطور رجالية", "price": 450, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 241, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "عطور نسائية", "price": 450, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 242, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "عطور أطفال", "price": 220, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 243, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "بودي سبلاش", "price": 185, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 244, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "معطر جسم", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 245, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "عطر شعر", "price": 195, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 246, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "مسك أبيض", "price": 140, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 247, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "مسك سائل", "price": 150, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 248, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "عطور زيتية", "price": 160, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 249, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "مزيل عرق رول", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 250, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "مزيل عرق بخاخ", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 251, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "مزيل عرق كريم", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 252, "type": "beauty", "sub": "العطور ومزيلات الروائح", "name": "معطرات ملابس", "price": 125, "desc": "منتج عناية وتجميل متداول ضمن قسم العطور ومزيلات الروائح مناسب للصيدليات ومراكز التجميل."},
+      {"id": 253, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "معجون أسنان", "price": 75, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 254, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "فرشاة أسنان", "price": 45, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 255, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "فرشاة أسنان كهربائية", "price": 680, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 256, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "غسول فم", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 257, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "خيط أسنان", "price": 65, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 258, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "أعواد تنظيف الأسنان", "price": 35, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 259, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "فرش تنظيف ما بين الأسنان", "price": 85, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 260, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "منظف اللسان", "price": 50, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 261, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "أطقم تبييض الأسنان المنزلية", "price": 420, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 262, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "منتجات العناية بتقويم الأسنان", "price": 130, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 263, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "مثبتات أطقم الأسنان", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 264, "type": "beauty", "sub": "العناية بالفم والأسنان", "name": "أطقم تنظيف الأسنان الصناعية", "price": 125, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالفم والأسنان مناسب للصيدليات ومراكز التجميل."},
+      {"id": 265, "type": "beauty", "sub": "العناية بالأظافر", "name": "طلاء أظافر", "price": 75, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 266, "type": "beauty", "sub": "العناية بالأظافر", "name": "مزيل طلاء الأظافر", "price": 55, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 267, "type": "beauty", "sub": "العناية بالأظافر", "name": "مقوي أظافر", "price": 110, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 268, "type": "beauty", "sub": "العناية بالأظافر", "name": "زيت ترطيب الأظافر", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 269, "type": "beauty", "sub": "العناية بالأظافر", "name": "أظافر صناعية", "price": 120, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 270, "type": "beauty", "sub": "العناية بالأظافر", "name": "غراء أظافر", "price": 50, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 271, "type": "beauty", "sub": "العناية بالأظافر", "name": "أدوات قص الأظافر", "price": 85, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 272, "type": "beauty", "sub": "العناية بالأظافر", "name": "مبرد أظافر", "price": 40, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 273, "type": "beauty", "sub": "العناية بالأظافر", "name": "أدوات تنظيف الأظافر", "price": 75, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 274, "type": "beauty", "sub": "العناية بالأظافر", "name": "طقم مانيكير وباديكير", "price": 290, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 275, "type": "beauty", "sub": "العناية بالأظافر", "name": "جل أظافر", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 276, "type": "beauty", "sub": "العناية بالأظافر", "name": "مستلزمات إزالة الجل", "price": 90, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية بالأظافر مناسب للصيدليات ومراكز التجميل."},
+      {"id": 277, "type": "beauty", "sub": "العناية النسائية", "name": "فوط صحية", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية النسائية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 278, "type": "beauty", "sub": "العناية النسائية", "name": "فوط يومية", "price": 75, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية النسائية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 279, "type": "beauty", "sub": "العناية النسائية", "name": "غسول نسائي", "price": 145, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية النسائية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 280, "type": "beauty", "sub": "العناية النسائية", "name": "مناديل نسائية", "price": 65, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية النسائية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 281, "type": "beauty", "sub": "العناية النسائية", "name": "كريم ترطيب المناطق الحساسة", "price": 135, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية النسائية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 282, "type": "beauty", "sub": "العناية النسائية", "name": "منتجات العناية بعد إزالة الشعر", "price": 125, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية النسائية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 283, "type": "beauty", "sub": "العناية الرجالية", "name": "كريم حلاقة", "price": 85, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية الرجالية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 284, "type": "beauty", "sub": "العناية الرجالية", "name": "جل حلاقة", "price": 115, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية الرجالية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 285, "type": "beauty", "sub": "العناية الرجالية", "name": "شفرات حلاقة", "price": 95, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية الرجالية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 286, "type": "beauty", "sub": "العناية الرجالية", "name": "ماكينة حلاقة", "price": 480, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية الرجالية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 287, "type": "beauty", "sub": "العناية الرجالية", "name": "بلسم بعد الحلاقة", "price": 130, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية الرجالية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 288, "type": "beauty", "sub": "العناية الرجالية", "name": "زيت لحية", "price": 165, "desc": "منتج عناية وتجميل متداول ضمن قسم العناية الرجالية مناسب للصيدليات ومراكز التجميل."},
+      {"id": 289, "type": "beauty", "sub": "العناية الرجالية", "name": "كريم لحية", "price": 150, "desc": "منتج عناية وتجميل متداول ضمن قسم
